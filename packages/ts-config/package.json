@@ -1,0 +1,7 @@
+{
+  "name": "@gsb/ts-config",
+  "version": "0.0.1",
+  "devDependencies": {
+    "@types/bun": "^1.4.2"
+  }
+}

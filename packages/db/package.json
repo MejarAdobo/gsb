@@ -1,0 +1,18 @@
+{
+  "name": "@gsb/db",
+  "version": "0.0.1",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "drizzle": "^1.4.0",
+    "drizzle-orm": "^1.0.0-rc.4",
+    "pg": "^8.23.0",
+    "zod": "^4.6.2"
+  },
+  "devDependencies": {
+    "@gsb/ts-config": "workspace:*",
+    "@types/bun": "^1.4.2",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^1.0.0-rc.4",
+    "tsx": "^4.23.13"
+  }
+}

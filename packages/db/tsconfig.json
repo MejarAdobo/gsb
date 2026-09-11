@@ -1,0 +1,7 @@
+{
+  "extends": "@gsb/ts-config/base.json",
+  "compilerOptions": {
+    "emitDeclarationOnly": true,
+    "outDir": "./dist"
+  }
+}
