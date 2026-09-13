@@ -1,0 +1,31 @@
+{
+  "name": "@gsb/db-services",
+  "version": "0.0.1",
+  "devDependencies": {
+    "@gsb/ts-config": "workspace:*",
+    "@types/bun": "^1.4.2"
+  },
+  "dependencies": {
+    "drizzle-orm": "^1.0.0-rc.4",
+    "@gsb/types": "workspace:*",
+    "@gsb/db": "workspace:*"
+  },
+  "exports": {
+    "./award": {
+      "types": "./src/award/*.ts",
+      "default": "./src/award/*.ts"
+    },
+    "./dailyData": {
+      "types": "./src/dailyData/*.ts",
+      "default": "./src/dailyData/*.ts"
+    },
+    "./stat": {
+      "types": "./src/stats/*.ts",
+      "default": "./src/stats/*.ts"
+    },
+    "./station": {
+      "types": "./src/station/*.ts",
+      "default": "./src/station/*.ts"
+    }
+  }
+}

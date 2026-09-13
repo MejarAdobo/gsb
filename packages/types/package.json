@@ -11,7 +11,11 @@
       "default": "./src/interfaces.ts"
     }
   },
+  "dependencies": {
+    "@gsb/db": "workspace:*"
+  },
   "devDependencies": {
-    "@gsb/ts-config": "workspace:*"
+    "@gsb/ts-config": "workspace:*",
+    "@types/bun": "^1.4.2"
   }
 }
