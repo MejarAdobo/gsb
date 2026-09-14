@@ -1,7 +1,7 @@
 import { db } from "@gsb/db/client";
 
 // Get a stat
-export const getStat = async (id: number) =>
+export const getStat = async (id: string) =>
   db.query.stats.findFirst({
     where: {
       id,

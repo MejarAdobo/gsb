@@ -1,5 +1,19 @@
 {
   "name": "gsb",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix --fix-suggestions .",
+    "fmt": "oxfmt --check",
+    "fmt:fix": "oxfmt .",
+    "check-types": "turbo run check-types"
+  },
   "devDependencies": {
     "oxfmt": "^0.67.0",
     "oxlint": "^1.82.0",
@@ -15,19 +29,5 @@
   },
   "engines": {
     "node": ">=24"
-  },
-  "private": true,
-  "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint --fix --fix-suggestions .",
-    "fmt": "oxfmt --check",
-    "fmt:fix": "oxfmt .",
-    "check-types": "turbo run check-types"
-  },
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  }
 }

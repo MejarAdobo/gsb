@@ -4,8 +4,10 @@ import { timestamps } from "../utils";
 import { stations } from "./station";
 
 export const stats = p.pgTable("stats", {
-  id: p.integer().primaryKey().generatedByDefaultAsIdentity(),
-  stationId: p.varchar().references(() => stations.id, { onDelete: "cascade" }),
+  id: p
+    .varchar()
+    .primaryKey()
+    .references(() => stations.id, { onDelete: "cascade" }),
   star: p.integer().default(0).notNull(),
   hotStreak: p.integer("hot_streak").default(0).notNull(),
   coldStreak: p.integer("cold_streak").default(0).notNull(),
@@ -17,4 +19,4 @@ export const stats = p.pgTable("stats", {
 });
 
 export const statsSelectSchema = createSelectSchema(stats);
-export type Stats = typeof stats.$inferSelect;
+export type Stat = typeof stats.$inferSelect;

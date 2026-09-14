@@ -2,13 +2,43 @@ import { db } from "@gsb/db/client";
 import { stats } from "@gsb/db/schema/stat";
 import { eq } from "drizzle-orm";
 
-// Create a station
-export const createStation = async (stationId: string) => db.insert(stats).values({
-  stationId,
-}).returning();
+// Create a stat
+export const createStat = async (id: string) =>
+  db
+    .insert(stats)
+    .values({
+      id,
+    })
+    .returning();
 
-// Delete a station
-export const deleteStation = async (id: number) => db.delete(stats).where(eq(stats.id, id)).returning();
+// Update a stat
+export const updateStat = async (
+  id: string,
+  star: number,
+  hotStreak: number,
+  coldStreak: number,
+  totalStars: number,
+  maxHotStreak: number,
+  maxColdStreak: number,
+  lastStarDate: string,
+) =>
+  db
+    .update(stats)
+    .set({
+      star,
+      hotStreak,
+      coldStreak,
+      totalStars,
+      maxHotStreak,
+      maxColdStreak,
+      lastStarDate,
+    })
+    .where(eq(stats.id, id))
+    .returning();
 
-// Delete all stations
-export const deleteAllStations = async () => db.delete(stats).returning();
+// Delete a stat
+export const deleteStat = async (id: string) =>
+  db.delete(stats).where(eq(stats.id, id)).returning();
+
+// Delete all stats
+export const deleteAllStats = async () => db.delete(stats).returning();

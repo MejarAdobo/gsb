@@ -24,6 +24,7 @@
     "apps/cron": {
       "name": "cron",
       "dependencies": {
+        "@gsb/db": "workspace:*",
         "@gsb/db-services": "workspace:*",
         "axios": "^1.20.0",
         "cheerio": "^1.2.0",

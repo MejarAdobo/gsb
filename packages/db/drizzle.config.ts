@@ -1,6 +1,6 @@
 import { defineConfig } from "drizzle-kit";
 
-const dbURL = Bun.env["DB_URL"]!;
+const dbURL = process.env["DB_URL"]!;
 
 export default defineConfig({
   dialect: "postgresql",
