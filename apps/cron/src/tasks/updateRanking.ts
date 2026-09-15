@@ -1,7 +1,4 @@
-import {
-  getStationRecentDailyData,
-  getStationYesterdayDailyData,
-} from "@gsb/db-services/dailyData/queries";
+import { getStationYesterdayDailyData } from "@gsb/db-services/dailyData/queries";
 import { updateStat } from "@gsb/db-services/stat/mutations";
 import { getStat } from "@gsb/db-services/stat/queries";
 import { getAllStations } from "@gsb/db-services/station/queries";
@@ -12,49 +9,54 @@ import type { Station } from "@gsb/db/schema/station";
 
 const updateStationStat = async (station: Station, html: string) => {
   const starStatus = checkStar(html);
-  const recentDailyData = await getStationRecentDailyData(station.id);
   const yesterdayDailyData = await getStationYesterdayDailyData(station.id);
-  const dailyDataStatus = recentDailyData?.starStatus;
   const stationStat = await getStat(station.id);
 
-  if (starStatus) {
-    stationStat.star += 1;
-    stationStat.totalStars += 1;
+  if (!stationStat) return;
 
-    if (dailyDataStatus === "gain" || dailyDataStatus === "maintain") {
-      stationStat.hotStreak += 1;
-    }
+  let star = stationStat.star;
+  let totalStars = stationStat.totalStars;
+  let hotStreak = stationStat.hotStreak;
+  let coldStreak = stationStat.coldStreak;
+  let maxHotStreak = stationStat.maxHotStreak;
+  let maxColdStreak = stationStat.maxColdStreak;
+  let lastStarDate = stationStat.lastStarDate;
+
+  if (starStatus) {
+    star += 1;
+    totalStars += 1;
+    hotStreak += 1;
+    coldStreak = 0;
   } else {
-    if (dailyDataStatus === "loss" || dailyDataStatus === "none") {
-      stationStat.coldStreak += 1;
-    }
+    coldStreak += 1;
+    hotStreak = 0;
 
     if (
       yesterdayDailyData?.starStatus === "gain" ||
       yesterdayDailyData?.starStatus === "maintain"
     ) {
       const today = new Date().toISOString().split("T")[0];
-      stationStat.lastStarDate = today;
+      lastStarDate = today ?? null;
     }
   }
 
-  if (stationStat.hotStreak > stationStat.maxHotStreak) {
-    stationStat.maxHotStreak = stationStat.hotStreak;
+  if (hotStreak > maxHotStreak) {
+    maxHotStreak = hotStreak;
   }
 
-  if (stationStat.coldStreak > stationStat.maxColdStreak) {
-    stationStat.maxColdStreak = stationStat.coldStreak;
+  if (coldStreak > maxColdStreak) {
+    maxColdStreak = coldStreak;
   }
 
   await updateStat(
     stationStat.id,
-    stationStat.star,
-    stationStat.hotStreak,
-    stationStat.coldStreak,
-    stationStat.totalStars,
-    stationStat.maxHotStreak,
-    stationStat.maxColdStreak,
-    stationStat.lastStarDate,
+    star,
+    hotStreak,
+    coldStreak,
+    totalStars,
+    maxHotStreak,
+    maxColdStreak,
+    lastStarDate,
   );
 };
 

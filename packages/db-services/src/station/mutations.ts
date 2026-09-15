@@ -1,17 +1,20 @@
 import { db } from "@gsb/db/client";
+import { stats } from "@gsb/db/schema/stat";
 import { stations } from "@gsb/db/schema/station";
 import { eq } from "drizzle-orm";
 
 // Create a station
-export const createStation = async (id: string, name: string, status: boolean) =>
-  db
-    .insert(stations)
-    .values({
+export const createStation = async (id: string, name: string, status: boolean) => {
+  await db.transaction(async (tx) => {
+    await tx.insert(stations).values({
       id,
       name,
       status,
-    })
-    .returning();
+    });
+
+    await tx.insert(stats).values({ id });
+  });
+};
 
 // Update a station
 export const updateStation = async (id: string, name: string, status: boolean) =>

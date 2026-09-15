@@ -20,7 +20,7 @@ export const updateStat = async (
   totalStars: number,
   maxHotStreak: number,
   maxColdStreak: number,
-  lastStarDate: string,
+  lastStarDate: string | null,
 ) =>
   db
     .update(stats)
