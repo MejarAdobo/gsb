@@ -1,0 +1,14 @@
+services:
+  cron:
+    build:
+      context: ./apps/cron
+      dockerfile: Dockerfile
+    container_name: gsb_cron
+    restart: always
+    env_file:
+      - ./apps/cron/.env
+    networks:
+      - gsb_network
+networks:
+  gsb_network:
+    driver: bridge
