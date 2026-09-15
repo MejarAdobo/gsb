@@ -31,6 +31,10 @@ const makeDailyData = async (station: Station, html: string) => {
       todayStarStatus = "gain";
     }
   } else {
+    if (todayStarStatus === null) {
+      todayStarStatus = "none";
+    }
+
     if (yesterdayStatus === "gain" || yesterdayStatus === "maintain") {
       todayStarStatus = "loss";
     }

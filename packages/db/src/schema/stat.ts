@@ -1,6 +1,6 @@
+import { sql } from "drizzle-orm";
 import * as p from "drizzle-orm/pg-core";
 import { createSelectSchema } from "drizzle-orm/zod";
-import { timestamps } from "../utils";
 import { stations } from "./station";
 
 export const stats = p.pgTable("stats", {
@@ -15,7 +15,10 @@ export const stats = p.pgTable("stats", {
   maxHotStreak: p.integer("max_hot_streak").default(0).notNull(),
   maxColdStreak: p.integer("max_cold_streak").default(0).notNull(),
   lastStarDate: p.date("last_star_date", { mode: "string" }),
-  ...timestamps(),
+  createdAt: p
+    .timestamp("created_at", { mode: "string" })
+    .notNull()
+    .default(sql`now()`),
 });
 
 export const statsSelectSchema = createSelectSchema(stats);
