@@ -1,8 +1,8 @@
 services:
   cron:
     build:
-      context: ./apps/cron
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: apps/cron/Dockerfile
     container_name: gsb_cron
     restart: always
     env_file:
