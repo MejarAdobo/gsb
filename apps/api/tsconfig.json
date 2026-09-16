@@ -1,8 +1,11 @@
 {
+  "extends": "@gsb/ts-config/base.json",
   "compilerOptions": {
-    "strict": true,
-    "types": ["bun"],
-    "jsx": "react-jsx",
-    "jsxImportSource": "hono/jsx"
+    "noEmit": true,
+    "preserveSymlinks": true,
+    "paths": {
+      "@routes/*": ["./src/routes/*"],
+      "@utils/*": ["./src/utils/*"]
+    }
   }
 }

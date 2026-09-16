@@ -4,9 +4,17 @@
     "dev": "bun run --hot src/index.ts"
   },
   "dependencies": {
-    "hono": "^4.13.7"
+    "@gsb/db": "workspace:*",
+    "@gsb/db-services": "workspace:*",
+    "@hono/zod-openapi": "^1.6.3",
+    "@scalar/hono-api-reference": "^0.12.1",
+    "drizzle-orm": "^1.0.0-rc.5-ab785fc",
+    "hono": "^4.13.8",
+    "hono-rate-limiter": "^0.5.4",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@gsb/ts-config": "workspace:*",
     "@types/bun": "latest"
   }
 }

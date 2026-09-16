@@ -1,9 +1,66 @@
-import { Hono } from "hono";
+import { OpenAPIHono } from "@hono/zod-openapi";
+import { Scalar } from "@scalar/hono-api-reference";
+import { rateLimiter } from "hono-rate-limiter";
+import { cors } from "hono/cors";
+import award from "./routes/award";
+import dailyData from "./routes/dailyData";
+import stat from "./routes/stat";
+import station from "./routes/station";
 
-const app = new Hono();
+const app = new OpenAPIHono();
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
+// Cors, allowing origin to all
+app.use(
+  "*",
+  cors({
+    origin: "*",
+  }),
+);
+
+// Rate limiting
+app.use(
+  rateLimiter({
+    windowMs: 30 * 60 * 1000, // 30 mins
+    limit: 50,
+    keyGenerator: (c) => c.req.header("x-forwarded-for") ?? "",
+    message: { error: "Too many requests", retryAfter: "30 minutes" },
+    statusCode: 429,
+    skipFailedRequests: true,
+  }),
+);
+
+// Documentation
+app.doc("/doc", {
+  openapi: "3.0.0",
+  info: {
+    title: "GSB API",
+    version: "1.0.0",
+  },
 });
 
-export default app;
+// Scalar
+app.get(
+  "/",
+  Scalar({
+    url: "/doc",
+    theme: "laserwave",
+    layout: "modern",
+    pageTitle: "GSB API",
+    title: "GSB API",
+    slug: "gsb-api",
+    telemetry: false,
+  }),
+);
+
+// Routes
+const routes = [stat, station, dailyData, award] as const;
+
+routes.forEach((route) => {
+  app.route("/", route);
+});
+
+export default {
+  port: process.env["PORT"],
+  host: process.env["HOST"],
+  fetch: app.fetch,
+};

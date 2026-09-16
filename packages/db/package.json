@@ -14,15 +14,15 @@
   "dependencies": {
     "dotenv": "^17.4.2",
     "drizzle": "^1.4.0",
-    "drizzle-orm": "^1.0.0-rc.4",
+    "drizzle-orm": "^1.0.0-rc.5-ab785fc",
     "pg": "^8.23.0",
-    "zod": "^4.6.2"
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@gsb/ts-config": "workspace:*",
     "@types/bun": "^1.4.2",
     "@types/pg": "^8.23.1",
-    "drizzle-kit": "^1.0.0-rc.4",
+    "drizzle-kit": "^1.0.0-rc.5-ab785fc",
     "tsx": "^4.23.13"
   }
 }

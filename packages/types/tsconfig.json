@@ -1,6 +1,0 @@
-{
-  "extends": "@gsb/ts-config/base.json",
-  "compilerOptions": {
-    "noEmit": true
-  }
-}
