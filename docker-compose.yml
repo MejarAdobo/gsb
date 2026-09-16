@@ -9,6 +9,18 @@ services:
       - ./apps/cron/.env
     networks:
       - gsb_network
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: gsb_api
+    restart: always
+    env_file:
+      - ./apps/api/.env
+    ports:
+      - "8080:8080"
+    networks:
+      - gsb_network
 networks:
   gsb_network:
     driver: bridge
