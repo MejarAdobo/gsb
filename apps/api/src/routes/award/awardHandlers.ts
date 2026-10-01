@@ -20,7 +20,7 @@ export const getOne: RouteHandler<GetOneRoute> = async (c) => {
 };
 
 export const getAllByStation: RouteHandler<GetAllByStationRoute> = async (c) => {
-  const { stationId } = c.req.valid("param");
+  const { id: stationId } = c.req.valid("param");
   const awards = await getStationAwards(stationId);
 
   if (!awards) {
