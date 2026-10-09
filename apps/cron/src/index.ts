@@ -3,13 +3,25 @@ import { updateRanking } from "@tasks/updateRanking";
 import { updateStatus } from "@tasks/updateStatus";
 
 Bun.cron("@hourly", async () => {
-  await updateStatus();
+  try {
+    await updateStatus();
+  } catch (error) {
+    console.error("Failed to update status", error);
+  }
 });
 
 Bun.cron("50 6 * * *", async () => {
-  await createStationsDailyData();
+  try {
+    await createStationsDailyData();
+  } catch (error) {
+    console.error("Failed to create stations daily data", error);
+  }
 });
 
 Bun.cron("55 6 * * *", async () => {
-  await updateRanking();
+  try {
+    await updateRanking();
+  } catch (error) {
+    console.error("Failed to update ranking", error);
+  }
 });

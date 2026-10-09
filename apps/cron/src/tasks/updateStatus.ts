@@ -8,7 +8,7 @@ import type { Station } from "@gsb/db/schema/station";
 export const updateStatus = async () => {
   try {
     const stations = await getAllStations();
-    await Promise.all(
+    await Promise.allSettled(
       stations.map((station: Station) =>
         fetchHTML(station.id).then((html) =>
           updateStation(station.id, station.name, checkStationStatus(html)),

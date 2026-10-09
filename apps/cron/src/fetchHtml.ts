@@ -2,7 +2,7 @@ import axios from "axios";
 
 const instance = axios.create({
   baseURL: process.env["PWS_URL"],
-  timeout: 5000,
+  timeout: 15000,
 });
 
 export const fetchHTML = async (stationId: string) => {
