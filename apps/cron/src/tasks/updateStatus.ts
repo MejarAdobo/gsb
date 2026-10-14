@@ -3,7 +3,6 @@ import { getAllStations } from "@gsb/db-services/station/queries";
 import { parseAPI } from "../parseApi";
 import { fetchAPI } from "../fetchApi";
 
-
 import type { Station } from "@gsb/db/schema/station";
 
 export const updateStatus = async () => {
