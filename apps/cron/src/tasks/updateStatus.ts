@@ -1,7 +1,7 @@
 import { updateStation } from "@gsb/db-services/station/mutations";
 import { getAllStations } from "@gsb/db-services/station/queries";
-import { fetchHTML } from "../fetchHtml";
-import { checkStationStatus } from "../parseHtml";
+import { parseAPI } from "../parseApi";
+import { fetchAPI } from "../fetchApi";
 
 import type { Station } from "@gsb/db/schema/station";
 
@@ -10,9 +10,12 @@ export const updateStatus = async () => {
     const stations = await getAllStations();
     await Promise.allSettled(
       stations.map((station: Station) =>
-        fetchHTML(station.id).then((html) =>
-          updateStation(station.id, station.name, checkStationStatus(html)),
-        ),
+        fetchAPI(station.id).then((apiData) => {
+          const { starStatus } = parseAPI(apiData.pws, apiData.observation);
+          updateStation(station.id, station.name, starStatus).catch((error) => {
+            console.error(`Failed to update status for station ${station.id}:`, error);
+          });
+        }),
       ),
     );
   } catch (error) {

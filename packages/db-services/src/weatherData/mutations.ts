@@ -9,18 +9,18 @@ export const createWeatherData = async (id: string) =>
 // Update weather data
 export const updateWeatherData = async (
   id: string,
-  temp: number,
-  humidity: number,
-  heatIndex: number,
-  dewPoint: number,
-  windSpeed: number,
-  windChill: number,
-  windGust: number,
-  windDir: number,
-  pressure: number,
-  precipRate: number,
-  precipAccum: number,
-  uv: number,
+  temp: number | null,
+  humidity: number | null,
+  heatIndex: number | null,
+  dewPoint: number | null,
+  windSpeed: number | null,
+  windChill: number | null,
+  windGust: number | null,
+  windDir: number | null,
+  pressure: number | null,
+  precipRate: number | null,
+  precipAccum: number | null,
+  uv: number | null,
 ) =>
   db
     .update(weatherData)

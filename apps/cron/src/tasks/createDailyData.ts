@@ -1,14 +1,13 @@
 import { createDailyData } from "@gsb/db-services/dailyData/mutations";
 import { getStationRecentDailyData } from "@gsb/db-services/dailyData/queries";
 import { getAllStations } from "@gsb/db-services/station/queries";
-import { fetchHTML } from "../fetchHtml";
-import { checkStar } from "../parseHtml";
+import { parseAPI } from "../parseApi";
+import { fetchAPI } from "../fetchApi";
 
 import type { Station } from "@gsb/db/schema/station";
 
-const makeDailyData = async (station: Station, html: string) => {
+const makeDailyData = async (station: Station, starStatus: boolean) => {
   const yesterdayData = await getStationRecentDailyData(station.id);
-  const starStatus = checkStar(html);
   let todayStarStatus: "gain" | "loss" | "maintain" | "none" | null = null;
   let yesterdayStatus: "gain" | "loss" | "maintain" | "none" | null = null;
 
@@ -52,7 +51,12 @@ export const createStationsDailyData = async () => {
     const stations = await getAllStations();
     await Promise.all(
       stations.map((station: Station) =>
-        fetchHTML(station.id).then((html) => makeDailyData(station, html)),
+        fetchAPI(station.id).then((apiData) => {
+          const { starStatus } = parseAPI(apiData.pws, apiData.observation);
+          makeDailyData(station, starStatus).catch((error) => {
+            console.error(`Failed to update status for station ${station.id}:`, error);
+          });
+        }),
       ),
     );
   } catch (error) {
