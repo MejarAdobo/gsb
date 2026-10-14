@@ -6,6 +6,7 @@ import award from "./routes/award";
 import dailyData from "./routes/dailyData";
 import stat from "./routes/stat";
 import station from "./routes/station";
+import weatherData from "./routes/weatherData";
 
 const app = new OpenAPIHono();
 
@@ -53,7 +54,7 @@ app.get(
 );
 
 // Routes
-const routes = [stat, station, dailyData, award] as const;
+const routes = [stat, station, dailyData, award, weatherData] as const;
 
 routes.forEach((route) => {
   app.route("/", route);

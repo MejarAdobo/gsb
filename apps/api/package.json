@@ -7,11 +7,11 @@
     "@gsb/db": "workspace:*",
     "@gsb/db-services": "workspace:*",
     "@hono/zod-openapi": "^1.6.3",
-    "@scalar/hono-api-reference": "^0.12.11",
+    "@scalar/hono-api-reference": "^0.12.12",
     "drizzle-orm": "^1.0.0-rc.5-ab785fc",
     "hono": "^4.13.13",
     "hono-rate-limiter": "^0.5.4",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@gsb/ts-config": "workspace:*",

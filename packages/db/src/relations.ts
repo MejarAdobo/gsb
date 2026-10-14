@@ -14,6 +14,12 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.stations.id,
     }),
   },
+  weatherData: {
+    station: r.one.stations({
+      from: r.weatherData.id,
+      to: r.stations.id,
+    }),
+  },
   stations: {
     stat: r.one.stats({
       from: r.stations.id,
@@ -26,6 +32,10 @@ export const relations = defineRelations(schema, (r) => ({
     awards: r.many.awards({
       from: r.stations.id,
       to: r.awards.stationId,
+    }),
+    weatherData: r.one.weatherData({
+      from: r.stations.id,
+      to: r.weatherData.id,
     }),
   },
 }));

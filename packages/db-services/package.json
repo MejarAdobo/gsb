@@ -17,6 +17,10 @@
     "./station/*": {
       "types": "./src/station/*.ts",
       "default": "./src/station/*.ts"
+    },
+    "./weatherData/*": {
+      "types": "./src/weatherData/*.ts",
+      "default": "./src/weatherData/*.ts"
     }
   },
   "dependencies": {
