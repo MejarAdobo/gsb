@@ -65,7 +65,7 @@ export const updateRanking = async () => {
     await Promise.all(
       stations.map((station: Station) =>
         fetchAPI(station.id).then((apiData) => {
-          const {starStatus} = parseAPI(apiData.pws, apiData.observation);
+          const { starStatus } = parseAPI(apiData.pws, apiData.observation);
           updateStationStat(station, starStatus).catch((error) => {
             console.error(`Failed to update station stat for ${station.id}:`, error);
           });

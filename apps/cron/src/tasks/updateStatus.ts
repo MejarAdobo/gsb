@@ -1,7 +1,7 @@
 import { updateStation } from "@gsb/db-services/station/mutations";
 import { getAllStations } from "@gsb/db-services/station/queries";
-import { parseAPI } from "../parseApi";
 import { fetchAPI } from "../fetchApi";
+import { parseAPI } from "../parseApi";
 
 import type { Station } from "@gsb/db/schema/station";
 

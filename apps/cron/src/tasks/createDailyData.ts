@@ -1,8 +1,8 @@
 import { createDailyData } from "@gsb/db-services/dailyData/mutations";
 import { getStationRecentDailyData } from "@gsb/db-services/dailyData/queries";
 import { getAllStations } from "@gsb/db-services/station/queries";
-import { parseAPI } from "../parseApi";
 import { fetchAPI } from "../fetchApi";
+import { parseAPI } from "../parseApi";
 
 import type { Station } from "@gsb/db/schema/station";
 

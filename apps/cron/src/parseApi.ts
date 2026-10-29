@@ -1,4 +1,4 @@
-import type { PwsData, ObservationData } from './utils/interfaces';
+import type { PwsData, ObservationData } from "./utils/interfaces";
 
 export const parseAPI = (pwsData: PwsData, observationData: ObservationData) => {
   const starStatus = pwsData.goldStar;
@@ -18,7 +18,7 @@ export const parseAPI = (pwsData: PwsData, observationData: ObservationData) => 
     precipRate: obs?.metric.precipRate ?? null,
     precipAccum: obs?.metric.precipTotal ?? null,
     uv: obs?.uv ?? null,
-  }
+  };
 
-  return {starStatus, metricData}
+  return { starStatus, metricData };
 };
