@@ -1,6 +1,7 @@
 import { createStationsDailyData } from "@tasks/createDailyData";
 import { updateRanking } from "@tasks/updateRanking";
 import { updateStatus } from "@tasks/updateStatus";
+import { getWeatherData } from "@tasks/updateWeatherData";
 
 Bun.cron("@hourly", async () => {
   try {
@@ -23,5 +24,13 @@ Bun.cron("55 6 * * *", async () => {
     await updateRanking();
   } catch (error) {
     console.error("Failed to update ranking", error);
+  }
+});
+
+Bun.cron("@hourly", async () => {
+  try {
+    await getWeatherData();
+  } catch (error) {
+    console.error("Failed to update weather data", error);
   }
 });
