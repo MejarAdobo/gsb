@@ -3,7 +3,7 @@ import type { PwsData, ObservationData } from "./utils/interfaces";
 export const parseAPI = (pwsData: PwsData, observationData: ObservationData) => {
   const starStatus = pwsData.goldStar;
 
-  const obs = observationData.observations[0];
+  const obs = observationData.observations?.[0];
 
   const metricData = {
     temp: obs?.metric.temp ?? null,
