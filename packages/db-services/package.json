@@ -1,6 +1,9 @@
 {
   "name": "@gsb/db-services",
   "version": "0.0.1",
+  "scripts": {
+    "check-types": "bun check"
+  },
   "exports": {
     "./award/*": {
       "types": "./src/award/*.ts",

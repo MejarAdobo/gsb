@@ -1,6 +1,7 @@
 {
   "extends": "@gsb/ts-config/base.json",
   "compilerOptions": {
+    "types": ["bun", "node"],
     "noEmit": true,
     "preserveSymlinks": true,
     "paths": {

@@ -1,7 +1,8 @@
 {
   "extends": "@gsb/ts-config/base.json",
   "compilerOptions": {
-    "emitDeclarationOnly": true,
-    "outDir": "./dist"
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false
   }
 }
