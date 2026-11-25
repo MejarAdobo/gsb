@@ -1,9 +1,6 @@
 {
   "name": "@gsb/db-services",
   "version": "0.0.1",
-  "scripts": {
-    "check-types": "bun check"
-  },
   "exports": {
     "./award/*": {
       "types": "./src/award/*.ts",
@@ -25,6 +22,9 @@
       "types": "./src/weatherData/*.ts",
       "default": "./src/weatherData/*.ts"
     }
+  },
+  "scripts": {
+    "check-types": "bun check"
   },
   "dependencies": {
     "@gsb/db": "workspace:*",

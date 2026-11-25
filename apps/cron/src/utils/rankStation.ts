@@ -2,7 +2,7 @@ import type { Stat } from "@gsb/db/schema/stat";
 
 export const rankStations = async (
   stats: Stat[],
-  metric: "star" | "hotStreak" | "coldStreak",
+  metric: "star" | "maxHotStreak" | "maxColdStreak",
 ) => {
   const sortedStats = [...stats].toSorted((a, b) => b[metric] - a[metric]);
   const equalStats = sortedStats.every(

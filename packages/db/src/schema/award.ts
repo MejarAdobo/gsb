@@ -12,6 +12,11 @@ export const awards = p.pgTable("awards", {
     .integer()
     .notNull()
     .default(sql`EXTRACT(YEAR FROM CURRENT_DATE)::integer`),
+  awardType: p
+    .varchar("award_type", {
+      enum: ["star", "maxHotStreak", "maxColdStreak"],
+    })
+    .notNull(),
   rank: p.integer().notNull(),
   score: p.integer().notNull(),
   createdAt: p

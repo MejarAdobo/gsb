@@ -8,7 +8,7 @@ type StatWithRank = Stat & { rank: number };
 
 const grantAward = async (
   stat: StatWithRank,
-  metric: "star" | "hotStreak" | "coldStreak",
+  metric: "star" | "maxHotStreak" | "maxColdStreak",
 ) => {
   const currentYear = new Date().getFullYear();
 
@@ -16,13 +16,13 @@ const grantAward = async (
 
   if (metric === "star") {
     score = stat.star;
-  } else if (metric === "hotStreak") {
-    score = stat.hotStreak;
-  } else if (metric === "coldStreak") {
-    score = stat.coldStreak;
+  } else if (metric === "maxHotStreak") {
+    score = stat.maxHotStreak;
+  } else if (metric === "maxColdStreak") {
+    score = stat.maxColdStreak;
   }
 
-  await createAward(stat.id, currentYear, stat.rank, score);
+  await createAward(stat.id, metric, currentYear, stat.rank, score);
 };
 
 export const grantAwards = async () => {
@@ -30,14 +30,14 @@ export const grantAwards = async () => {
 
   const [starStats, hotStreakStats, coldStreakStats] = await Promise.all([
     rankStations(stats, "star"),
-    rankStations(stats, "hotStreak"),
-    rankStations(stats, "coldStreak"),
+    rankStations(stats, "maxHotStreak"),
+    rankStations(stats, "maxColdStreak"),
   ]);
 
   const statGroups = [
     { rankedStats: starStats, metric: "star" },
-    { rankedStats: hotStreakStats, metric: "hotStreak" },
-    { rankedStats: coldStreakStats, metric: "coldStreak" },
+    { rankedStats: hotStreakStats, metric: "maxHotStreak" },
+    { rankedStats: coldStreakStats, metric: "maxColdStreak" },
   ] as const;
 
   const promises: Promise<unknown>[] = [];
