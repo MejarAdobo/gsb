@@ -20,6 +20,8 @@ export const updateStat = async (
   totalStars: number,
   maxHotStreak: number,
   maxColdStreak: number,
+  annualMaxHotStreak: number,
+  annualMaxColdStreak: number,
   lastStarDate: string | null,
 ) =>
   db
@@ -31,6 +33,8 @@ export const updateStat = async (
       totalStars,
       maxHotStreak,
       maxColdStreak,
+      annualMaxHotStreak,
+      annualMaxColdStreak,
       lastStarDate,
     })
     .where(eq(stats.id, id))

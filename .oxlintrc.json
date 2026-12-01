@@ -19,7 +19,7 @@
           "camelCase": true,
           "kebabCase": false,
           "snakeCase": false,
-          "pascalCase": true
+          "pascalCase": false
         }
       }
     ]

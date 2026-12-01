@@ -5,7 +5,8 @@ import { createSelectSchema } from "drizzle-orm/zod";
 export const stations = p.pgTable("stations", {
   id: p.varchar({ length: 25 }).primaryKey(),
   name: p.varchar({ length: 255 }).notNull(),
-  status: p.boolean().notNull(),
+  starStatus: p.boolean("star_status").notNull(),
+  isOnline: p.boolean("is_online").notNull().default(false),
   createdAt: p
     .timestamp("created_at", { mode: "string" })
     .notNull()

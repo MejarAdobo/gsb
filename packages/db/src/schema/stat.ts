@@ -14,6 +14,8 @@ export const stats = p.pgTable("stats", {
   totalStars: p.integer("total_stars").default(0).notNull(),
   maxHotStreak: p.integer("max_hot_streak").default(0).notNull(),
   maxColdStreak: p.integer("max_cold_streak").default(0).notNull(),
+  annualMaxHotStreak: p.integer("annual_max_hot_streak").default(0).notNull(),
+  annualMaxColdStreak: p.integer("annual_max_cold_streak").default(0).notNull(),
   lastStarDate: p.date("last_star_date", { mode: "string" }),
   createdAt: p
     .timestamp("created_at", { mode: "string" })

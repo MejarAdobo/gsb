@@ -5,11 +5,20 @@ import type { Stat } from "@gsb/db/schema/stat";
 import type { Station } from "@gsb/db/schema/station";
 
 export const load: PageLoad = async ({ fetch }) => {
-  const URL = "http://localhost:8080";
-  const statRes = await fetch(`${URL}/stat`);
-  const stationRes = await fetch(`${URL}/station`);
-  const statData: Stat[] = await statRes.json();
-  const stationData: Station[] = await stationRes.json();
+  const URL = "https://api.momoy.ca";
+  const [statRes, stationRes] = await Promise.all([
+    fetch(`${URL}/stat`),
+    fetch(`${URL}/station`),
+  ]);
+
+  const [statData, stationData]: [Stat[], Station[]] = await Promise.all([
+    statRes.json(),
+    stationRes.json(),
+  ]);
+
+  if (!statRes.ok || !stationRes.ok) {
+    error(502, "Failed to fetch stat or station data");
+  }
 
   if (!statData || !stationData) {
     error(404, "Not Found");
@@ -23,7 +32,5 @@ export const load: PageLoad = async ({ fetch }) => {
     stat: statById.get(station.id),
   }));
 
-  return {
-    stations,
-  };
+  return { stations };
 };
