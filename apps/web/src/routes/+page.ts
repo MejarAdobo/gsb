@@ -11,17 +11,19 @@ export const load: PageLoad = async ({ fetch }) => {
     fetch(`${URL}/station`),
   ]);
 
+  if (!statRes.ok || !stationRes.ok) {
+    const failedEndpoint = !statRes.ok ? "/stat" : "/station";
+    const status = !statRes.ok ? statRes.status : stationRes.status;
+    error(502, `Failed to fetch ${failedEndpoint} (${status})`);
+  }
+
   const [statData, stationData]: [Stat[], Station[]] = await Promise.all([
     statRes.json(),
     stationRes.json(),
   ]);
 
-  if (!statRes.ok || !stationRes.ok) {
-    error(502, "Failed to fetch stat or station data");
-  }
-
-  if (!statData || !stationData) {
-    error(404, "Not Found");
+  if (!Array.isArray(statData) || !Array.isArray(stationData)) {
+    error(502, "Invalid response format from API");
   }
 
   const statById = new Map<string, Stat>(statData.map((s) => [s.id, s]));

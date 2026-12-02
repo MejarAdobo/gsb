@@ -1,15 +1,15 @@
 <script lang="ts">
-  let { stationArr, title } = $props();
+  import StationCard from "./StationCard.svelte";
+
+  let { title, stations } = $props();
 </script>
 
 <div class="leaderboard">
   <h2>{title}</h2>
 
   <!-- Make this a separate component later -->
-  {#each stationArr as station}
-    <div class="station-card">
-      <h3>{station.name}</h3>
-    </div>
+  {#each stations as station}
+    <StationCard station={station} />
   {/each}
 </div>
 
