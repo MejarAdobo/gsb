@@ -7,19 +7,18 @@ import { parseHTML } from "../parseHtml";
 
 import type { Station } from "@gsb/db/schema/station";
 
-const checkIfOnline = async (station: Station) => {
-  const html = await fetchHTML(station.id);
-  const status = parseHTML(html);
-
+const checkIfOnline = async (station: Station): Promise<boolean> => {
+  const html: string = await fetchHTML(station.id);
+  const status: "Online" | "Offline" = parseHTML(html);
   return status === "Online";
 };
 
 export const checkStationsOnlineStatus = async () => {
   try {
-    const stations = await getAllStations();
+    const stations: Station[] = await getAllStations();
     await Promise.allSettled(
       stations.map(async (station: Station) => {
-        const isOnline = await checkIfOnline(station);
+        const isOnline: boolean = await checkIfOnline(station);
         await updateStation(station.id, station.name, station.starStatus, isOnline);
       }),
     );
@@ -30,7 +29,7 @@ export const checkStationsOnlineStatus = async () => {
 
 export const updateStarStatus = async () => {
   try {
-    const stations = await getAllStations();
+    const stations: Station[] = await getAllStations();
     await Promise.allSettled(
       stations.map((station: Station) =>
         fetchAPI(station.id).then((apiData) => {

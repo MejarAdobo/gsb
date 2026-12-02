@@ -1,13 +1,15 @@
-export const parseHTML = (html: string) => {
-  let status = "";
+export const parseHTML = (html: string): "Online" | "Offline" => {
+  let status: "Online" | "Offline" = "Offline";
 
-  new HTMLRewriter()
-    .on(".dashboard__title div span:nth-of-type(2)", {
-      text(chunk) {
-        status += chunk.text;
-      },
-    })
-    .transform(html);
+  const rewriter = new HTMLRewriter().on("pws-status", {
+    element(el) {
+      if (el.getAttribute("data-status") === "connected") {
+        status = "Online";
+      }
+    },
+  });
+
+  rewriter.transform(html);
 
   return status;
 };
