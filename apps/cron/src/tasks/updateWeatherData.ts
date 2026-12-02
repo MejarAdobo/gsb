@@ -1,13 +1,14 @@
 import { updateWeatherData } from "@gsb/db-services/weatherData/mutations";
 import { getAllWeatherData } from "@gsb/db-services/weatherData/queries";
-import { fetchAPI } from "../fetchApi";
-import { parseAPI } from "../parseApi";
+import { fetchAPI } from "../fetch/fetchApi";
+import { parseAPI } from "../parse/parseApi";
+import { logger } from "../utils/logger";
 
 import type { WeatherData } from "@gsb/db/schema/weatherData";
 
 export const getWeatherData = async () => {
   try {
-    const allWeatherData = await getAllWeatherData();
+    const allWeatherData: WeatherData[] = await getAllWeatherData();
     await Promise.allSettled(
       allWeatherData.map(async (weatherData: WeatherData) => {
         const apiData = await fetchAPI(weatherData.id);
@@ -27,10 +28,13 @@ export const getWeatherData = async () => {
           metricData.precipAccum,
           metricData.uv,
         ).catch((error) => {
-          console.error(
+          logger.error(
             `Failed to update weather data for station ${weatherData.id}: ${error.message}`,
           );
         });
+        logger.info(
+          `Updated weather data for station ${weatherData.id}, { temp: ${metricData.temp}c, humidity: ${metricData.humidity}%, heatIndex: ${metricData.heatIndex}, dewPoint: ${metricData.dewPoint}, windSpeed: ${metricData.windSpeed}, windChill: ${metricData.windChill}, windGust: ${metricData.windGust}, windDir: ${metricData.windDir}, pressure: ${metricData.pressure}, precipRate: ${metricData.precipRate}, precipAccum: ${metricData.precipAccum}, uv: ${metricData.uv} }`,
+        );
       }),
     );
   } catch (error) {

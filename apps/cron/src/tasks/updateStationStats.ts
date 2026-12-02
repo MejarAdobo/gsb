@@ -2,15 +2,19 @@ import { getStationYesterdayDailyData } from "@gsb/db-services/dailyData/queries
 import { updateStat } from "@gsb/db-services/stat/mutations";
 import { getStat } from "@gsb/db-services/stat/queries";
 import { getAllStations } from "@gsb/db-services/station/queries";
-import { fetchAPI } from "../fetchApi";
-import { parseAPI } from "../parseApi";
+import { fetchAPI } from "../fetch/fetchApi";
+import { parseAPI } from "../parse/parseApi";
+import { logger } from "../utils/logger";
 
+import type { Stat } from "@gsb/db/schema/stat";
 import type { Station } from "@gsb/db/schema/station";
 
 // This function reset the max hot and cold streak
 const resetStationStat = async (station: Station) => {
-  const stat = await getStat(station.id);
+  const stat: Stat | undefined = await getStat(station.id);
   if (!stat) return;
+
+  logger.info(`Resetting stat for station ${station.id}`);
 
   await updateStat(
     stat.id,
@@ -69,17 +73,20 @@ const updateStationStat = async (station: Station, starStatus: boolean) => {
     annualMaxColdStreak,
     lastStarDate,
   );
+  logger.info(
+    `Updating stat for station ${station.id}, { star: ${star}, hotStreak: ${hotStreak}, coldStreak: ${coldStreak}, totalStars: ${totalStars}, maxHotStreak: ${maxHotStreak}, maxColdStreak: ${maxColdStreak}, annualMaxHotStreak: ${annualMaxHotStreak}, annualMaxColdStreak: ${annualMaxColdStreak}, lastStarDate: ${lastStarDate} }`,
+  );
 };
 
 export const updateStationStats = async () => {
   try {
-    const stations = await getAllStations();
+    const stations: Station[] = await getAllStations();
     await Promise.all(
       stations.map((station: Station) =>
         fetchAPI(station.id).then((apiData) => {
           const { starStatus } = parseAPI(apiData.pws, apiData.observation);
           updateStationStat(station, starStatus).catch((error) => {
-            console.error(`Failed to update station stat for ${station.id}:`, error);
+            logger.error(`Failed to update station stat for ${station.id}:`, error);
           });
         }),
       ),
@@ -91,11 +98,11 @@ export const updateStationStats = async () => {
 
 export const resetAllStationStats = async () => {
   try {
-    const stations = await getAllStations();
+    const stations: Station[] = await getAllStations();
     await Promise.all(
       stations.map((station: Station) =>
         resetStationStat(station).catch((error) => {
-          console.error(`Failed to reset station stat for ${station.id}:`, error);
+          logger.error(`Failed to reset station stat for ${station.id}:`, error);
         }),
       ),
     );

@@ -1,4 +1,4 @@
-import type { PwsData, ObservationData } from "./utils/interfaces";
+import type { PwsData, ObservationData } from "../utils/interfaces";
 
 export const parseAPI = (pwsData: PwsData, observationData: ObservationData) => {
   const starStatus = pwsData.goldStar;

@@ -1,5 +1,6 @@
 import { createAward } from "@gsb/db-services/award/mutations";
 import { getAllStats } from "@gsb/db-services/stat/queries";
+import { logger } from "../utils/logger";
 import { rankStations } from "../utils/rankStation";
 
 import type { Stat } from "@gsb/db/schema/stat";
@@ -10,7 +11,7 @@ const grantAward = async (
   stat: StatWithRank,
   metric: "star" | "maxHotStreak" | "maxColdStreak",
 ) => {
-  const currentYear = new Date().getFullYear();
+  const currentYear: number = new Date().getFullYear();
 
   let score = 0;
 
@@ -23,10 +24,13 @@ const grantAward = async (
   }
 
   await createAward(stat.id, metric, currentYear, stat.rank, score);
+  logger.info(
+    `Granting award for station ${stat.id}, category ${metric}, rank ${stat.rank}, score ${score}`,
+  );
 };
 
 export const grantAwards = async () => {
-  const stats = await getAllStats();
+  const stats: Stat[] = await getAllStats();
 
   const [starStats, hotStreakStats, coldStreakStats] = await Promise.all([
     rankStations(stats, "star"),
