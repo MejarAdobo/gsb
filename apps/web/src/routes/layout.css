@@ -60,3 +60,26 @@ select {
 :target {
   scroll-margin-block: 5ex;
 }
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 450px));
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Class*/
+
+.leaderboard {
+    --py: .5em;
+    --px: calc(var(--py) + (1lh - 1cap) / 2);
+    gap: var(--px);
+    padding: var(--py) var(--px);
+  background-color: oklch(0.2427 0.0064 258.36);
+  max-width: 85%;
+
+  h2 {
+    color: oklch(0.6905 0.1307 228.36);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+  }
+}

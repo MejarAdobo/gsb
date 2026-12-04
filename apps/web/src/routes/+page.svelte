@@ -11,5 +11,15 @@
 </svelte:head>
 
 <main>
-  <Leaderboard title="Leaderboard" stations={data.stations} />
+  <Leaderboard title="Most Stars" metric="star" stations={data.starArr} />
+  <Leaderboard
+    title="Longest Hot Streak"
+    metric="maxHotStreak"
+    stations={data.maxHotStreakArr}
+  />
+  <Leaderboard
+    title="Longest Cold Streak"
+    metric="maxColdStreak"
+    stations={data.maxColdStreakArr}
+  />
 </main>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import StationCard from "./StationCard.svelte";
 
-  let { title, stations } = $props();
+  let { title, metric, stations } = $props();
 </script>
 
 <div class="leaderboard">
@@ -9,9 +9,6 @@
 
   <!-- Make this a separate component later -->
   {#each stations as station}
-    <StationCard station={station} />
+    <StationCard {station} {metric} />
   {/each}
 </div>
-
-<style>
-</style>

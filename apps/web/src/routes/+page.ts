@@ -4,6 +4,23 @@ import type { PageLoad } from "./$types";
 import type { Stat } from "@gsb/db/schema/stat";
 import type { Station } from "@gsb/db/schema/station";
 
+type StationWithStat = Station & { stat: Stat };
+
+// This rank the stations based on the metric, have Claude Sonnet 5.5
+const rankStations = async (
+  stations: StationWithStat[],
+  metric: "star" | "maxHotStreak" | "maxColdStreak",
+) => {
+  const sorted = [...stations].toSorted((a, b) => b.stat[metric] - a.stat[metric]);
+  let rank = 1;
+
+  return sorted.map((station, index) => {
+    if (index > 0 && station.stat[metric] !== sorted[index - 1].stat[metric])
+      rank = index + 1;
+    return Object.assign({}, station, { rank });
+  });
+};
+
 export const load: PageLoad = async ({ fetch }) => {
   const URL = "https://api.momoy.ca";
   const [statRes, stationRes] = await Promise.all([
@@ -29,10 +46,16 @@ export const load: PageLoad = async ({ fetch }) => {
   const statById = new Map<string, Stat>(statData.map((s) => [s.id, s]));
 
   // oxlint-disable-next-line no-map-spread
-  const stations = stationData.map((station) => ({
-    ...station,
-    stat: statById.get(station.id),
-  }));
+  const stations = stationData.flatMap((station) => {
+    const stat = statById.get(station.id);
+    return stat ? [{ ...station, stat }] : [];
+  });
 
-  return { stations };
+  const metrics = ["star", "maxHotStreak", "maxColdStreak"] as const;
+
+  const [starArr, maxHotStreakArr, maxColdStreakArr] = await Promise.all(
+    metrics.map((metric) => rankStations(stations, metric)),
+  );
+
+  return { starArr, maxHotStreakArr, maxColdStreakArr };
 };

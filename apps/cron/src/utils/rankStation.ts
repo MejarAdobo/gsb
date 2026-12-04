@@ -5,15 +5,10 @@ export const rankStations = async (
   metric: "star" | "maxHotStreak" | "maxColdStreak",
 ) => {
   const sortedStats = [...stats].toSorted((a, b) => b[metric] - a[metric]);
-  const equalStats = sortedStats.every(
-    (stat) => stat[metric] === sortedStats[0]![metric],
-  );
+  let rank = 1;
 
-  if (equalStats) {
-    return sortedStats
-      .toSorted((a, b) => a.id.localeCompare(b.id))
-      .map((stat) => Object.assign({}, stat, { rank: 1 }));
-  }
-
-  return sortedStats.map((stat, index) => Object.assign({}, stat, { rank: index + 1 }));
+  return sortedStats.map((stat, index) => {
+    if (index > 0 && stat[metric] !== sortedStats[index - 1]![metric]) rank = index + 1;
+    return Object.assign({}, stat, { rank });
+  });
 };

@@ -3,7 +3,8 @@ import axios from "axios";
 const apiKey = process.env["API_KEY"];
 
 const getObservationURL = (stationId: string) => {
-  return `pws/observations/current?apiKey=${apiKey}&stationId=${stationId}&numericPrecision=decimal&format=json&units=m`;
+  // return `pws/observations/current?apiKey=${apiKey}&stationId=${stationId}&numericPrecision=decimal&format=json&units=m`;
+  return `pws/observations/current?stationId=${stationId}&numericPrecision=decimal&format=json&units=m&extraVars=1&apiKey=${apiKey}`;
 };
 
 const getPwsURL = (stationId: string) => {
