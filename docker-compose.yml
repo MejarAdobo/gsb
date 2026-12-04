@@ -28,7 +28,7 @@ services:
     container_name: gsb_web
     restart: always
     ports:
-      - "3400:3400"
+      - "3000:3000"
     networks:
       - gsb_network
 networks:
