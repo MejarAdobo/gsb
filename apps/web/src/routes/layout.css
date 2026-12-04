@@ -1,10 +1,134 @@
+@font-face {
+  font-family: "Average-Sans";
+  src: url("/AverageSans-Regular.woff2");
+  font-style: normal;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 450px));
+  justify-content: center;
+  --py: 2.5em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  gap: var(--px);
+  padding: var(--py) var(--px);
+  justify-items: center;
+}
+
+/* Class*/
+
+.leaderboard {
+  display: grid;
+  --py: .75em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  gap: var(--px);
+  padding: var(--py) var(--px);
+  background-color: #25272a;
+  border-radius: var(--px);
+  corner-shape: squircle;
+  width: 100%;
+
+  .leaderboard-title {
+    &[data-metric="star"] {
+      color: #f5bc4f;
+    }
+    &[data-metric="maxHotStreak"] {
+      color: #ef8e48;
+    }
+    &[data-metric="maxColdStreak"] {
+      color: oklch(0.6905 0.1307 228.36);
+    }
+    font-size: clamp(1rem, 1.5rem, 2rem);
+  }
+}
+
+.station {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  --py: .5em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  gap: var(--py);
+  padding: var(--py) var(--px);
+  border-radius: var(--px);
+  corner-shape: squircle;
+  color: #ffffff;
+
+  &[data-rank="1"] {
+    &[data-metric="star"] {
+      background-color: oklch(0.8276 0.1397 80.71 / 0.67);
+      color: oklch(1 0.1397 80.71);
+    }
+    &[data-metric="maxHotStreak"] {
+      background-color: oklch(0.7369 0.1447 53.98 / 0.67);
+      color: oklch(1 0.1447 53.98);
+    }
+    &[data-metric="maxColdStreak"] {
+      background-color: oklch(0.6905 0.1307 228.36 / 0.67);
+      color: oklch(1 0.1307 228.36);
+    }
+  }
+
+  &[data-rank="2"] {
+    &[data-metric="star"] {
+      background-color: oklch(0.8276 0.1397 80.71 / 0.37);
+      color: oklch(1 0.1397 80.71);
+    }
+    &[data-metric="maxHotStreak"] {
+      background-color: oklch(0.7369 0.1447 53.98 / 0.37);
+      color: oklch(1 0.1447 53.98);
+    }
+    &[data-metric="maxColdStreak"] {
+      background-color: oklch(0.6905 0.1307 228.36 / 0.37);
+      color: oklch(1 0.1307 228.36);
+    }
+  }
+
+  &[data-rank="3"] {
+    &[data-metric="star"] {
+      background-color: oklch(0.8276 0.1397 80.71 / 0.27);
+      color: oklch(1 0.1397 80.71);
+    }
+    &[data-metric="maxHotStreak"] {
+      background-color: oklch(0.7369 0.1447 53.98 / 0.27);
+      color: oklch(1 0.1447 53.98);
+    }
+    &[data-metric="maxColdStreak"] {
+      background-color: oklch(0.6905 0.1307 228.36 / 0.27);
+      color: oklch(1 0.1307 228.36);
+    }
+  }
+
+  div {
+    display: flex;
+    flex-direction: row;
+    gap: var(--px);
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 1.5rem, 1.75rem);
+  }
+
+  p {
+    font-size: clamp(1rem, 1.25rem, 1.5rem);
+    font-weight: bolder;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
 /* Copy this from https://piccalil.li/blog/a-more-modern-css-reset/ */
 /* Prevent font size inflation */
 html {
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
-  font-family: "Fraunces";
+  background-color: #1e2023;
+  font-family: "Average-Sans";
 }
 
 /* Remove default margin in favour of better control in authored CSS */
@@ -59,27 +183,4 @@ select {
 /* Anything that has been anchored to should have extra scroll margin */
 :target {
   scroll-margin-block: 5ex;
-}
-
-main {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 450px));
-    justify-content: center;
-    gap: 1rem;
-}
-
-/* Class*/
-
-.leaderboard {
-    --py: .5em;
-    --px: calc(var(--py) + (1lh - 1cap) / 2);
-    gap: var(--px);
-    padding: var(--py) var(--px);
-  background-color: oklch(0.2427 0.0064 258.36);
-  max-width: 85%;
-
-  h2 {
-    color: oklch(0.6905 0.1307 228.36);
-    font-size: clamp(1rem, 2vw, 1.5rem);
-  }
 }
