@@ -1,3 +1,0 @@
-main background: #1E2023
-secondary background: #25272A
-third background: #333334
