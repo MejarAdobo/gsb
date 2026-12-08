@@ -4,12 +4,18 @@ import { stations } from "@gsb/db/schema/station";
 import { eq } from "drizzle-orm";
 
 // Create a station
-export const createStation = async (id: string, name: string, status: boolean) => {
+export const createStation = async (
+  id: string,
+  name: string,
+  starStatus: boolean,
+  isOnline: boolean,
+) => {
   await db.transaction(async (tx) => {
     await tx.insert(stations).values({
       id,
       name,
-      status,
+      starStatus,
+      isOnline,
     });
 
     await tx.insert(stats).values({ id });
@@ -17,8 +23,17 @@ export const createStation = async (id: string, name: string, status: boolean) =
 };
 
 // Update a station
-export const updateStation = async (id: string, name: string, status: boolean) =>
-  db.update(stations).set({ name, status }).where(eq(stations.id, id)).returning();
+export const updateStation = async (
+  id: string,
+  name: string,
+  starStatus: boolean,
+  isOnline: boolean,
+) =>
+  db
+    .update(stations)
+    .set({ name, starStatus, isOnline })
+    .where(eq(stations.id, id))
+    .returning();
 
 // Delete a station
 export const deleteStation = async (id: string) =>

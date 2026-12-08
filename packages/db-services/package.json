@@ -23,6 +23,9 @@
       "default": "./src/weatherData/*.ts"
     }
   },
+  "scripts": {
+    "check-types": "bun check"
+  },
   "dependencies": {
     "@gsb/db": "workspace:*",
     "drizzle-orm": "^1.0.0-rc.5-ab785fc"

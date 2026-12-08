@@ -1,21 +1,21 @@
 import { createDailyData } from "@gsb/db-services/dailyData/mutations";
 import { getStationRecentDailyData } from "@gsb/db-services/dailyData/queries";
 import { getAllStations } from "@gsb/db-services/station/queries";
-import { parseAPI } from "../parseApi";
-import { fetchAPI } from "../fetchApi";
+import { fetchAPI } from "../fetch/fetchApi";
+import { parseAPI } from "../parse/parseApi";
+import { logger } from "../utils/logger";
 
 import type { Station } from "@gsb/db/schema/station";
 
 const makeDailyData = async (station: Station, starStatus: boolean) => {
-  const yesterdayData = await getStationRecentDailyData(station.id);
+  const yesterdayData: Awaited<ReturnType<typeof getStationRecentDailyData>> | undefined =
+    await getStationRecentDailyData(station.id);
   let todayStarStatus: "gain" | "loss" | "maintain" | "none" | null = null;
   let yesterdayStatus: "gain" | "loss" | "maintain" | "none" | null = null;
 
   if (yesterdayData) {
     yesterdayStatus = yesterdayData.starStatus;
   }
-
-  console.log(yesterdayStatus);
 
   if (starStatus) {
     // For station that does not have any daily data
@@ -41,20 +41,19 @@ const makeDailyData = async (station: Station, starStatus: boolean) => {
       todayStarStatus = "none";
     }
   }
-
-  console.log(todayStarStatus);
   await createDailyData(station.id, todayStarStatus);
+  logger.info(`Today's star status for station ${station.id}: ${todayStarStatus}`);
 };
 
 export const createStationsDailyData = async () => {
   try {
-    const stations = await getAllStations();
+    const stations: Station[] = await getAllStations();
     await Promise.all(
       stations.map((station: Station) =>
         fetchAPI(station.id).then((apiData) => {
           const { starStatus } = parseAPI(apiData.pws, apiData.observation);
           makeDailyData(station, starStatus).catch((error) => {
-            console.error(`Failed to update status for station ${station.id}:`, error);
+            logger.error(`Failed to update status for station ${station.id}:`, error);
           });
         }),
       ),

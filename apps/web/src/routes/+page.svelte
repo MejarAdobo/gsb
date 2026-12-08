@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Station from "#lib/components/StationCard.svelte";
+  import Leaderboard from "#lib/components/Leaderboard.svelte";
 
   import type { PageProps } from "./$types";
 
@@ -10,10 +10,16 @@
   <title>Home</title>
 </svelte:head>
 
-<main>
-  {#each data.stations as station}
-    <div>
-      <Station {station} />
-    </div>
-  {/each}
+<main class="leaderboard">
+  <Leaderboard title="Most Stars" metric="star" stations={data.starArr} />
+  <Leaderboard
+    title="Longest Hot Streak"
+    metric="maxHotStreak"
+    stations={data.maxHotStreakArr}
+  />
+  <Leaderboard
+    title="Longest Cold Streak"
+    metric="maxColdStreak"
+    stations={data.maxColdStreakArr}
+  />
 </main>

@@ -21,6 +21,16 @@ services:
       - "8080:8080"
     networks:
       - gsb_network
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: gsb_web
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - gsb_network
 networks:
   gsb_network:
     driver: bridge

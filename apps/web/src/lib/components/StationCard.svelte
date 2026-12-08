@@ -1,49 +1,17 @@
 <script lang="ts">
-  let { station } = $props();
+  let { station, metric } = $props();
 </script>
 
-<div class="card">
-  <span>
-    <h2>{station.name}</h2>
-    <!-- Todo: A badge that display the last date that it got a star -->
-    <span
-      >{#if station.stat.lastStarDate !== null && station.stat.coldStreak >= 0}{station
-          .stat.lastStarDate}{:else}hey{/if}</span
-    >
-  </span>
-  <!-- Todo: Make a section for a circle that is green when status is true and red if not -->
-  <span
-    >{#if station.status}:){:else}:({/if}</span
-  >
-  <!-- Todo: This section display the star, current hot streak and current cold streak -->
-  <!-- Have the div that contain the title and the data be a seperate component -->
+<div class="station" data-rank={station.rank} data-metric={metric}>
   <div>
-    <div>
-      <h3>Star</h3>
-      <p>{station.stat.star}</p>
-    </div>
-    <div>
-      <h3>Hot Streak</h3>
-      <p>{station.stat.hotStreak}</p>
-    </div>
-    <div>
-      <h3>Cold Streak</h3>
-      <p>{station.stat.coldStreak}</p>
-    </div>
+    <h2>{station.rank}</h2>
+    <h2>{station.name}</h2>
   </div>
-
-  <!-- Future Feature: Display the PWS data in this section -->
-  <div></div>
-
-  <pre>{JSON.stringify(station, null, 2)}</pre>
+  {#if metric === "star"}
+    <p>{station.stat.star}</p>
+  {:else if metric === "maxHotStreak"}
+    <p>{station.stat.maxHotStreak} <span>Days</span></p>
+  {:else if metric === "maxColdStreak"}
+    <p>{station.stat.maxColdStreak} <span>Days</span></p>
+  {/if}
 </div>
-
-<style>
-  .card {
-    background-color: blue;
-    border-radius: 1em;
-    margin: 1em;
-    padding: 0.5em 1em;
-    color: white;
-  }
-</style>

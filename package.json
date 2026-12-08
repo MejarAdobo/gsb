@@ -10,25 +10,22 @@
     "dev": "turbo run dev",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix --fix-suggestions .",
-    "fmt": "oxfmt --check",
-    "fmt:fix": "oxfmt .",
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
-    "oxfmt": "^0.67.0",
-    "oxlint": "^1.88.0",
-    "oxlint-tsgolint": "^7.0.2004",
-    "turbo": "^2.11.8",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "turbo": "^2.11.14",
     "typescript": "7.0.2"
   },
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.2"
+      "version": "1.4.5"
     }
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }

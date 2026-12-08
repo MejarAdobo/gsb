@@ -11,6 +11,9 @@
       "default": "./src/schema/*.ts"
     }
   },
+  "scripts": {
+    "check-types": "bun check"
+  },
   "dependencies": {
     "dotenv": "^17.4.2",
     "drizzle": "^1.4.0",

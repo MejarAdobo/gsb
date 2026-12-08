@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 // Create an award
 export const createAward = async (
   stationId: string,
+  awardType: "star" | "maxHotStreak" | "maxColdStreak",
   year: number,
   rank: number,
   score: number,
@@ -13,6 +14,7 @@ export const createAward = async (
     .insert(awards)
     .values({
       stationId,
+      awardType,
       year,
       rank,
       score,

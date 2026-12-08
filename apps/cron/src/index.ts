@@ -1,27 +1,83 @@
 import { createStationsDailyData } from "@tasks/createDailyData";
-import { updateRanking } from "@tasks/updateRanking";
-import { updateStatus } from "@tasks/updateStatus";
+import { grantAwards } from "@tasks/grantAwards";
+import { updateStationStats, resetAllStationStats } from "@tasks/updateStationStats";
+import { updateStarStatus, checkStationsOnlineStatus } from "@tasks/updateStatus";
+import { getWeatherData } from "@tasks/updateWeatherData";
+import { logger } from "./utils/logger";
 
+// This task check if a station have star every hour
 Bun.cron("@hourly", async () => {
   try {
-    await updateStatus();
+    await updateStarStatus();
   } catch (error) {
-    console.error("Failed to update status", error);
+    logger.error("Failed to update star status", {
+      error: error instanceof Error ? error.message : String(error),
+    });
   }
 });
 
-Bun.cron("50 6 * * *", async () => {
+// This task get the observation data from every station every 10 minutes
+Bun.cron("*/10 * * * *", async () => {
+  try {
+    await getWeatherData();
+  } catch (error) {
+    logger.error("Failed to get weather data", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
+// This task check if each station are online or not every 15 mins
+Bun.cron("*/15 * * * *", async () => {
+  try {
+    await checkStationsOnlineStatus();
+  } catch (error) {
+    logger.error("Failed to check stations online status", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
+// This task create daily data for each station at 11:50PM UTC
+Bun.cron("50 23 * * *", async () => {
   try {
     await createStationsDailyData();
   } catch (error) {
-    console.error("Failed to create stations daily data", error);
+    logger.error("Failed to create stations daily data", {
+      error: error instanceof Error ? error.message : String(error),
+    });
   }
 });
 
-Bun.cron("55 6 * * *", async () => {
+// This task update station stats every day at 11:55PM UTC
+Bun.cron("55 23 * * *", async () => {
   try {
-    await updateRanking();
+    await updateStationStats();
   } catch (error) {
-    console.error("Failed to update ranking", error);
+    logger.error("Failed to update station stats", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
+// This task grant the annual award at December 31 at 11:45PM
+Bun.cron("45 23 31 12 *", async () => {
+  try {
+    await grantAwards();
+  } catch (error) {
+    logger.error("Failed to grant awards", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
+// This task reset the data that only valid for one year at January 1 every year
+Bun.cron("@annually", async () => {
+  try {
+    await resetAllStationStats();
+  } catch (error) {
+    logger.error("Failed to reset station stats", {
+      error: error instanceof Error ? error.message : String(error),
+    });
   }
 });
