@@ -10,7 +10,7 @@
   <title>Home</title>
 </svelte:head>
 
-<main>
+<main class="leaderboard">
   <Leaderboard title="Most Stars" metric="star" stations={data.starArr} />
   <Leaderboard
     title="Longest Hot Streak"

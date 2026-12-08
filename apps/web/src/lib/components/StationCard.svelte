@@ -10,8 +10,8 @@
   {#if metric === "star"}
     <p>{station.stat.star}</p>
   {:else if metric === "maxHotStreak"}
-    <p>{station.stat.maxHotStreak} Days</p>
+    <p>{station.stat.maxHotStreak} <span>Days</span></p>
   {:else if metric === "maxColdStreak"}
-    <p>{station.stat.maxColdStreak} Days</p>
+    <p>{station.stat.maxColdStreak} <span>Days</span></p>
   {/if}
 </div>

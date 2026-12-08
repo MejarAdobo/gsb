@@ -19,7 +19,4 @@ RUN bun run build
 
 RUN bun add -g serve
 
-ENV PORT=3400
-ENV HOST=0.0.0.0
-
 CMD ["bun", "apps/web/build"]
