@@ -1,4 +1,5 @@
 import { error } from "@sveltejs/kit";
+import { browser } from "$app/env";
 
 import type { PageLoad } from "./$types";
 import type { Stat } from "@gsb/db/schema/stat";
@@ -6,12 +7,12 @@ import type { Station } from "@gsb/db/schema/station";
 
 type StationWithStat = Station & { stat: Stat };
 
-// This rank the stations based on the metric, have Claude Sonnet 5.5
-const rankStations = async (
+// This rank the stations based on the metric, have Claude Sonnet 5.5 rework my function
+const rankStations = (
   stations: StationWithStat[],
   metric: "star" | "maxHotStreak" | "maxColdStreak",
 ) => {
-  const sorted = [...stations].toSorted((a, b) => b.stat[metric] - a.stat[metric]);
+  const sorted = stations.toSorted((a, b) => b.stat[metric] - a.stat[metric]);
   let rank = 1;
 
   return sorted.map((station, index) => {
@@ -21,8 +22,9 @@ const rankStations = async (
   });
 };
 
-export const load: PageLoad = async ({ fetch }) => {
-  const URL = "https://api.momoy.ca";
+const getRanked = async (fetch: typeof globalThis.fetch) => {
+  // const URL = "https://api.momoy.ca";
+  const URL = "http://localhost:8080";
   const [statRes, stationRes] = await Promise.all([
     fetch(`${URL}/stat`),
     fetch(`${URL}/station`),
@@ -53,9 +55,17 @@ export const load: PageLoad = async ({ fetch }) => {
 
   const metrics = ["star", "maxHotStreak", "maxColdStreak"] as const;
 
-  const [starArr, maxHotStreakArr, maxColdStreakArr] = await Promise.all(
-    metrics.map((metric) => rankStations(stations, metric)),
+  const [starArr, maxHotStreakArr, maxColdStreakArr] = metrics.map((metric) =>
+    rankStations(stations, metric),
   );
 
   return { starArr, maxHotStreakArr, maxColdStreakArr };
+};
+
+let cache: Awaited<ReturnType<typeof getRanked>> | undefined;
+
+export const load: PageLoad = async ({ fetch }) => {
+  if (!browser) return getRanked(fetch);
+  cache ??= await getRanked(fetch);
+  return cache;
 };

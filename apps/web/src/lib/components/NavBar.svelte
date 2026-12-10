@@ -6,8 +6,8 @@
   <!-- This is for wider screens -->
   <nav>
     <a href="/">Leaderboards</a>
-    <a href="/">Stations</a>
-    <a href="/">Awards</a>
+    <a href="/stations">Stations</a>
+    <a href="/award">Awards</a>
   </nav>
   <!-- For screens such as phone -->
   <!-- Plan: Add a Hamburger Nav Here -->
