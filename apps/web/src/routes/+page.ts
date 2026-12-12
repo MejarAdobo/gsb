@@ -1,5 +1,5 @@
-import { error } from "@sveltejs/kit";
 import { browser } from "$app/env";
+import { error } from "@sveltejs/kit";
 
 import type { PageLoad } from "./$types";
 import type { Stat } from "@gsb/db/schema/stat";
