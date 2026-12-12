@@ -23,8 +23,7 @@ const rankStations = (
 };
 
 const getRanked = async (fetch: typeof globalThis.fetch) => {
-  // const URL = "https://api.momoy.ca";
-  const URL = "http://localhost:8080";
+  const URL = "https://api.momoy.ca";
   const [statRes, stationRes] = await Promise.all([
     fetch(`${URL}/stat`),
     fetch(`${URL}/station`),
