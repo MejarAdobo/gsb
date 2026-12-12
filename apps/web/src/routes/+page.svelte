@@ -26,3 +26,10 @@
     />
   </div>
 </main>
+
+<!-- What I want to add: -->
+<!-- Add a ranking change so that user know id they have overtaken someone or lost their spot, might have to add a ranking table in the db -->
+<!-- Add the last update so people know when their ranking was last updated -->
+<!-- Add skeleton loading -->
+<!-- Add a Heat or Cold icon to station that still have a streak -->
+<!-- A link to the station name to their station page -->
