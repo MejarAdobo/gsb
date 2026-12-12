@@ -19,16 +19,19 @@ app.use(
 );
 
 // Rate limiting
-app.use(
-  rateLimiter({
-    windowMs: 30 * 60 * 1000, // 30 mins
-    limit: 50,
-    keyGenerator: (c) => c.req.header("x-forwarded-for") ?? "",
-    message: { error: "Too many requests", retryAfter: "30 minutes" },
-    statusCode: 429,
-    skipFailedRequests: true,
-  }),
-);
+// IDK why I put this even thou this will never have more a few request every hour
+// if (process.env["NODE_ENV"] === "prod") {
+//   app.use(
+//     rateLimiter({
+//       windowMs: 30 * 60 * 1000, // 30 mins
+//       limit: 50,
+//       keyGenerator: (c) => c.req.header("cf-connecting-ip") ?? "",
+//       message: { error: "Too many requests", retryAfter: "30 minutes" },
+//       statusCode: 429,
+//       skipFailedRequests: true,
+//     }),
+//   );
+// }
 
 // Documentation
 app.doc("/doc", {
