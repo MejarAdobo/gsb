@@ -136,10 +136,11 @@
 }
 
 .leaderboard-title {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
   text-box: trim-start cap alphabetic;
-  font-size: clamp(1rem, 1.5rem, 2rem);
-  margin: 0;
-  font-weight: 500;
+  font-size: clamp(1rem, 2vw + 1rem, 1.2rem);
 
   &[data-metric="star"] {
     color: oklch(0.8276 0.1397 80.71);
@@ -150,6 +151,16 @@
   &[data-metric="maxColdStreak"] {
     color: oklch(0.6905 0.1307 228.36);
   }
+
+  h2 {
+    margin-top: 0;
+    font-weight: 600;
+  }
+}
+
+.leaderboard-title .lucide {
+  --icon-size: clamp(1rem, 2vw + 1rem, 2.5rem);
+  fill: currentColor;
 }
 
 .station {
@@ -166,6 +177,13 @@
   color: oklch(0.982 0.0041 91.45);
   background-color: oklch(0.3053 0.0055 271.23);
 
+  div:first-child {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--px);
+  }
+
   p {
     font-variant-numeric: tabular-nums;
     min-width: 2ch;
@@ -176,7 +194,8 @@
     font-weight: 450;
   }
 
-  div > h2:first-child {
+  div > h2:first-child,
+  a {
     font-weight: 700;
   }
 
@@ -235,7 +254,8 @@
     gap: var(--px);
   }
 
-  h2 {
+  h2,
+  a {
     font-size: clamp(1.25rem, 2vw + 1rem, 1.5rem);
   }
 
@@ -245,8 +265,13 @@
   }
 
   h2,
-  p {
+  p,
+  a {
     margin: 0;
+  }
+
+  a {
+    text-decoration: none;
   }
 }
 
@@ -257,7 +282,19 @@
 }
 
 .star-amount .lucide {
-  --icon-size: clamp(1rem, 2vw + 1rem, 1.6rem);
+  --icon-size: clamp(1rem, 2vw + 1rem, 1.5rem);
+  fill: currentColor;
+}
+
+.station .streak-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.streak-status .lucide {
+  --icon-size: clamp(1rem, 2vw + .5rem, 1.25rem);
+  stroke-width: 2;
   fill: currentColor;
 }
 
