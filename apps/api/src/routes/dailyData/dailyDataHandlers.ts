@@ -8,19 +8,19 @@ import type { GetAllByStationRoute, GetOneRoute, ListRoute } from "./dailyDataRo
 import type { RouteHandler } from "@hono/zod-openapi";
 
 export const list: RouteHandler<ListRoute> = async (c) => {
-  const stations = await getAllDailyData();
-  return c.json(stations);
+  const dailyDatas = await getAllDailyData();
+  return c.json(dailyDatas);
 };
 
 export const getOne: RouteHandler<GetOneRoute> = async (c) => {
   const { id } = c.req.valid("param");
-  const station = await getDailyData(id);
+  const dailyData = await getDailyData(id);
 
-  if (!station) {
-    return c.json({ error: "Station not found" }, 404);
+  if (!dailyData) {
+    return c.json({ error: "Daily data not found" }, 404);
   }
 
-  return c.json(station);
+  return c.json(dailyData);
 };
 
 export const getAllByStation: RouteHandler<GetAllByStationRoute> = async (c) => {

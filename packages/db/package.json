@@ -1,6 +1,5 @@
 {
   "name": "@gsb/db",
-  "version": "0.0.1",
   "exports": {
     "./client": {
       "types": "./src/client.ts",
