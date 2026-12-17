@@ -8,9 +8,9 @@
     "@gsb/db": "workspace:*",
     "@gsb/db-services": "workspace:*",
     "@hono/zod-openapi": "^1.6.4",
-    "@scalar/hono-api-reference": "^0.12.31",
+    "@scalar/hono-api-reference": "^0.12.33",
     "drizzle-orm": "^1.0.0-rc.5-ab785fc",
-    "hono": "^4.13.24",
+    "hono": "^4.13.27",
     "hono-rate-limiter": "^0.5.4",
     "zod": "^4.6.7"
   },
