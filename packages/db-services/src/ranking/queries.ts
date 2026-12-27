@@ -7,4 +7,12 @@ export const getRanking = async (id: number) =>
     },
   });
 
+// Get the most recent ranking
+export const getLatestRanking = async () =>
+  db.query.ranking.findFirst({
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
 export const getAllRanking = async () => db.query.ranking.findMany();

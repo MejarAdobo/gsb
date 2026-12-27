@@ -1,4 +1,5 @@
 import { createStationsDailyData } from "@tasks/createDailyData";
+import { createDailyRanking } from "@tasks/createRanking";
 import { grantAwards } from "@tasks/grantAwards";
 import { updateStationStats, resetAllStationStats } from "@tasks/updateStationStats";
 import { updateStarStatus, checkStationsOnlineStatus } from "@tasks/updateStatus";
@@ -55,6 +56,17 @@ Bun.cron("45 23 * * *", async () => {
     await updateStationStats();
   } catch (error) {
     logger.error("Failed to update station stats", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
+// This task create the ranking of the day at 11:50PM UTC, after the station stats update
+Bun.cron("50 23 * * *", async () => {
+  try {
+    await createDailyRanking();
+  } catch (error) {
+    logger.error("Failed to create ranking", {
       error: error instanceof Error ? error.message : String(error),
     });
   }

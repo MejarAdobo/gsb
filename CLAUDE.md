@@ -48,7 +48,7 @@ weather.com API / wunderground.com HTML -> apps/cron -> Postgres -> apps/api -> 
 
 ### Cron ordering and time zones
 
-Daily data is created at 23:40 and stats update at 23:45; neither reads the other's output. `lastStarDate` is the last local day with a star, so it is today's date while a station has one. Awards are granted on Dec 31 at 23:55, after that day's stats update. Awards rank by `annualStars`, `annualMaxHotStreak` and `annualMaxColdStreak`, stored with `awardType` `star`, `maxHotStreak` and `maxColdStreak`. On Jan 1 only the `annual*` columns reset (including `annualStars`). `awardType` values are category names, not `stats` columns.
+Daily data is created at 23:40 and stats update at 23:45; neither reads the other's output. `lastStarDate` is the last local day with a star, so it is today's date while a station has one. The daily ranking is created at 23:50 from `totalStars`, `currentHotStreak` and `currentColdStreak` (the web leaderboard still ranks by the all-time streaks), with `status` comparing each station to the most recent row (sorted by `createdAt`, since `id` is not chronological). Awards are granted on Dec 31 at 23:55, after that day's stats update. Awards rank by `annualStars`, `annualMaxHotStreak` and `annualMaxColdStreak`, stored with `awardType` `star`, `maxHotStreak` and `maxColdStreak`. On Jan 1 only the `annual*` columns reset (including `annualStars`). `awardType` values are category names, not `stats` columns.
 
 `Bun.cron` and the date code in the tasks use the system's local time zone. The cron Dockerfile sets no `TZ`, so in Docker that is UTC (23:45 UTC is 16:45 in Vancouver); running cron locally uses your machine's time zone.
 

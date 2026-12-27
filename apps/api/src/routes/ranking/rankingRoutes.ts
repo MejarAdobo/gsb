@@ -36,6 +36,22 @@ export const list = createRoute({
   },
 });
 
+export const getLatest = createRoute({
+  method: "get",
+  path: "/ranking/latest",
+  responses: {
+    200: {
+      content: {
+        "application/json": {
+          schema: rankingSelectSchema,
+        },
+      },
+    },
+    404: errorResponse("Ranking not found"),
+    500: errorResponse("Internal server error"),
+  },
+});
+
 export const getOne = createRoute({
   method: "get",
   path: "/ranking/{id}",
@@ -59,4 +75,5 @@ export const getOne = createRoute({
 });
 
 export type ListRoute = typeof list;
+export type GetLatestRoute = typeof getLatest;
 export type GetOneRoute = typeof getOne;

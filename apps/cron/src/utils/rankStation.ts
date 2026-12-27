@@ -5,8 +5,8 @@ export const rankStations = async (
   metric:
     | "totalStars"
     | "annualStars"
-    | "allTimeHotStreak"
-    | "allTimeColdStreak"
+    | "currentHotStreak"
+    | "currentColdStreak"
     | "annualMaxHotStreak"
     | "annualMaxColdStreak",
 ) => {
