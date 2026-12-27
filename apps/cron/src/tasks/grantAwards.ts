@@ -16,11 +16,11 @@ const grantAward = async (
   let score = 0;
 
   if (metric === "star") {
-    score = stat.star;
+    score = stat.annualStars;
   } else if (metric === "maxHotStreak") {
-    score = stat.maxHotStreak;
+    score = stat.annualMaxHotStreak;
   } else if (metric === "maxColdStreak") {
-    score = stat.maxColdStreak;
+    score = stat.annualMaxColdStreak;
   }
 
   await createAward(stat.id, metric, currentYear, stat.rank, score);
@@ -33,9 +33,9 @@ export const grantAwards = async () => {
   const stats: Stat[] = await getAllStats();
 
   const [starStats, hotStreakStats, coldStreakStats] = await Promise.all([
-    rankStations(stats, "star"),
-    rankStations(stats, "maxHotStreak"),
-    rankStations(stats, "maxColdStreak"),
+    rankStations(stats, "annualStars"),
+    rankStations(stats, "annualMaxHotStreak"),
+    rankStations(stats, "annualMaxColdStreak"),
   ]);
 
   const statGroups = [

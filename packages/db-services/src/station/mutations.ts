@@ -1,6 +1,7 @@
 import { db } from "@gsb/db/client";
 import { stats } from "@gsb/db/schema/stat";
 import { stations } from "@gsb/db/schema/station";
+import { weatherData } from "@gsb/db/schema/weatherData";
 import { eq } from "drizzle-orm";
 
 // Create a station
@@ -19,21 +20,17 @@ export const createStation = async (
     });
 
     await tx.insert(stats).values({ id });
+    await tx.insert(weatherData).values({ id });
   });
 };
 
-// Update a station
-export const updateStation = async (
-  id: string,
-  name: string,
-  starStatus: boolean,
-  isOnline: boolean,
-) =>
-  db
-    .update(stations)
-    .set({ name, starStatus, isOnline })
-    .where(eq(stations.id, id))
-    .returning();
+// Update the star status of a station
+export const updateStationStarStatus = async (id: string, starStatus: boolean) =>
+  db.update(stations).set({ starStatus }).where(eq(stations.id, id)).returning();
+
+// Update the online status of a station
+export const updateStationOnlineStatus = async (id: string, isOnline: boolean) =>
+  db.update(stations).set({ isOnline }).where(eq(stations.id, id)).returning();
 
 // Delete a station
 export const deleteStation = async (id: string) =>

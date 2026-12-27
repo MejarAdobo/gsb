@@ -19,21 +19,6 @@ export const getStationRecentDailyData = async (stationId: string) =>
     },
   });
 
-// Get the yesterday daily data of a specific station
-export const getStationYesterdayDailyData = async (stationId: string) => {
-  const [result] = await db.query.dailyData.findMany({
-    where: {
-      stationId,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-    limit: 1,
-    offset: 1,
-  });
-  return result;
-};
-
 // Get all daily data of a specific station
 export const getStationDailyData = async (stationId: string) =>
   db.query.dailyData.findMany({

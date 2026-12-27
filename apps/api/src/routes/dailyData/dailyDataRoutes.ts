@@ -10,7 +10,7 @@ export const list: RouteConfig = createRoute({
     200: {
       content: {
         "application/json": {
-          schema: dailyDataSelectSchema,
+          schema: z.array(dailyDataSelectSchema),
         },
       },
     },
@@ -25,7 +25,7 @@ export const getOne: RouteConfig = createRoute({
   path: "/daily-data/{id}",
   request: {
     params: z.object({
-      id: z.string(),
+      id: z.coerce.number().int(),
     }),
   },
   responses: {

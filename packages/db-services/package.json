@@ -1,6 +1,5 @@
 {
   "name": "@gsb/db-services",
-  "version": "0.0.1",
   "exports": {
     "./award/*": {
       "types": "./src/award/*.ts",
@@ -21,6 +20,10 @@
     "./weatherData/*": {
       "types": "./src/weatherData/*.ts",
       "default": "./src/weatherData/*.ts"
+    },
+    "./ranking/*": {
+      "types": "./src/ranking/*.ts",
+      "default": "./src/ranking/*.ts"
     }
   },
   "scripts": {

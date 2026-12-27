@@ -1,4 +1,5 @@
 import { createStationsDailyData } from "@tasks/createDailyData";
+import { createDailyRanking } from "@tasks/createRanking";
 import { grantAwards } from "@tasks/grantAwards";
 import { updateStationStats, resetAllStationStats } from "@tasks/updateStationStats";
 import { updateStarStatus, checkStationsOnlineStatus } from "@tasks/updateStatus";
@@ -27,8 +28,8 @@ Bun.cron("*/10 * * * *", async () => {
   }
 });
 
-// This task check if each station are online or not every 15 mins
-Bun.cron("*/15 * * * *", async () => {
+// This task check if each station are online or not every 13 mins
+Bun.cron("*/13 * * * *", async () => {
   try {
     await checkStationsOnlineStatus();
   } catch (error) {
@@ -38,8 +39,8 @@ Bun.cron("*/15 * * * *", async () => {
   }
 });
 
-// This task create daily data for each station at 11:50PM UTC
-Bun.cron("50 23 * * *", async () => {
+// This task create daily data for each station at 11:40PM UTC
+Bun.cron("40 23 * * *", async () => {
   try {
     await createStationsDailyData();
   } catch (error) {
@@ -49,8 +50,8 @@ Bun.cron("50 23 * * *", async () => {
   }
 });
 
-// This task update station stats every day at 11:55PM UTC
-Bun.cron("55 23 * * *", async () => {
+// This task update station stats every day at 11:45PM UTC
+Bun.cron("45 23 * * *", async () => {
   try {
     await updateStationStats();
   } catch (error) {
@@ -60,8 +61,19 @@ Bun.cron("55 23 * * *", async () => {
   }
 });
 
-// This task grant the annual award at December 31 at 11:45PM
-Bun.cron("45 23 31 12 *", async () => {
+// This task create the ranking of the day at 11:50PM UTC, after the station stats update
+Bun.cron("50 23 * * *", async () => {
+  try {
+    await createDailyRanking();
+  } catch (error) {
+    logger.error("Failed to create ranking", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
+// This task grant the annual award at December 31 at 11:55PM
+Bun.cron("55 23 31 12 *", async () => {
   try {
     await grantAwards();
   } catch (error) {

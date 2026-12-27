@@ -4,8 +4,8 @@ export const errorResponseSchema = z.object({
   error: z.string(),
 });
 
-export const errorResponse = (desc: string) => ({
-  desc,
+export const errorResponse = (description: string) => ({
+  description,
   content: {
     "application/json": {
       schema: errorResponseSchema,

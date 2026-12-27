@@ -1,4 +1,7 @@
-import { updateStation } from "@gsb/db-services/station/mutations";
+import {
+  updateStationOnlineStatus,
+  updateStationStarStatus,
+} from "@gsb/db-services/station/mutations";
 import { getAllStations } from "@gsb/db-services/station/queries";
 import { fetchAPI } from "../fetch/fetchApi";
 import { fetchHTML } from "../fetch/fetchHtml";
@@ -21,11 +24,9 @@ export const checkStationsOnlineStatus = async () => {
     await Promise.allSettled(
       stations.map(async (station: Station) => {
         const isOnline: boolean = await checkIfOnline(station);
-        await updateStation(station.id, station.name, station.starStatus, isOnline).catch(
-          (error) => {
-            logger.error(`Failed to update status for station ${station.id}:`, error);
-          },
-        );
+        await updateStationOnlineStatus(station.id, isOnline).catch((error) => {
+          logger.error(`Failed to update status for station ${station.id}:`, error);
+        });
       }),
     );
   } catch (error) {
@@ -40,11 +41,9 @@ export const updateStarStatus = async () => {
       stations.map((station: Station) =>
         fetchAPI(station.id).then((apiData) => {
           const { starStatus } = parseAPI(apiData.pws, apiData.observation);
-          updateStation(station.id, station.name, starStatus, station.isOnline).catch(
-            (error) => {
-              logger.error(`Failed to update status for station ${station.id}:`, error);
-            },
-          );
+          updateStationStarStatus(station.id, starStatus).catch((error) => {
+            logger.error(`Failed to update status for station ${station.id}:`, error);
+          });
           logger.info(`Updated star status for station ${station.id}: ${starStatus}`);
         }),
       ),

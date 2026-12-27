@@ -1,9 +1,10 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { Scalar } from "@scalar/hono-api-reference";
-import { rateLimiter } from "hono-rate-limiter";
+// import { rateLimiter } from "hono-rate-limiter";
 import { cors } from "hono/cors";
 import award from "./routes/award";
 import dailyData from "./routes/dailyData";
+import ranking from "./routes/ranking";
 import stat from "./routes/stat";
 import station from "./routes/station";
 import weatherData from "./routes/weatherData";
@@ -57,7 +58,7 @@ app.get(
 );
 
 // Routes
-const routes = [stat, station, dailyData, award, weatherData] as const;
+const routes = [stat, station, dailyData, award, weatherData, ranking] as const;
 
 routes.forEach((route) => {
   app.route("/", route);

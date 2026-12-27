@@ -8,12 +8,12 @@ export const stats = p.pgTable("stats", {
     .varchar()
     .primaryKey()
     .references(() => stations.id, { onDelete: "cascade" }),
-  star: p.integer().default(0).notNull(),
-  hotStreak: p.integer("hot_streak").default(0).notNull(),
-  coldStreak: p.integer("cold_streak").default(0).notNull(),
+  currentHotStreak: p.integer("current_hot_streak").default(0).notNull(),
+  currentColdStreak: p.integer("current_cold_streak").default(0).notNull(),
   totalStars: p.integer("total_stars").default(0).notNull(),
-  maxHotStreak: p.integer("max_hot_streak").default(0).notNull(),
-  maxColdStreak: p.integer("max_cold_streak").default(0).notNull(),
+  allTimeHotStreak: p.integer("all_time_hot_streak").default(0).notNull(),
+  allTimeColdStreak: p.integer("all_time_cold_streak").default(0).notNull(),
+  annualStars: p.integer("annual_stars").default(0).notNull(),
   annualMaxHotStreak: p.integer("annual_max_hot_streak").default(0).notNull(),
   annualMaxColdStreak: p.integer("annual_max_cold_streak").default(0).notNull(),
   lastStarDate: p.date("last_star_date", { mode: "string" }),
