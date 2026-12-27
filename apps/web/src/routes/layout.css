@@ -28,7 +28,7 @@
   padding-inline: 1rem;
   border-radius: var(--px);
   corner-shape: squircle;
-  color: oklch(0.982 0.0041 91.45);
+  color: oklch(0.9863 0.0353 101.83);
   align-items: center;
 
   a {
@@ -74,7 +74,7 @@
 .page-title {
   padding: 0.1em 0.5em;
   justify-content: start;
-  color: oklch(0.982 0.0041 91.45);
+  color: oklch(0.9863 0.0353 101.83);
   font-size: clamp(1.5rem, 2vw + 1rem, 2rem);
 }
 
@@ -103,10 +103,10 @@
   --py: 1em;
   padding: var(--py);
   text-align: center;
-  color: oklch(0.982 0.0041 91.45);
+  color: oklch(0.9863 0.0353 101.83);
 
   h2 {
-    color: oklch(0.982 0.0041 91.45);
+    color: oklch(0.9863 0.0353 101.83);
     font-size: clamp(1rem, 2vw + 1rem, 1.5rem);
     font-weight: 600;
   }
@@ -174,7 +174,7 @@
   padding: var(--py) var(--px);
   border-radius: var(--px);
   corner-shape: squircle;
-  color: oklch(0.982 0.0041 91.45);
+  color: oklch(0.9863 0.0353 101.83);
   background-color: oklch(0.3053 0.0055 271.23);
 
   div:first-child {
@@ -304,7 +304,7 @@ html {
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
-  background-color: oklch(0.2427 0.0064 258.36);
+  background-color: oklch(0.1703 0.0038 164.54);
   font-family: "Geist";
 }
 
