@@ -10,7 +10,7 @@ type StationWithStat = Station & { stat: Stat };
 // This rank the stations based on the metric, have Claude Sonnet 5.5 rework my function
 const rankStations = (
   stations: StationWithStat[],
-  metric: "star" | "maxHotStreak" | "maxColdStreak",
+  metric: "totalStars" | "allTimeHotStreak" | "allTimeColdStreak",
 ) => {
   const sorted = stations.toSorted((a, b) => b.stat[metric] - a.stat[metric]);
   let rank = 1;
@@ -52,7 +52,7 @@ const getRanked = async (fetch: typeof globalThis.fetch) => {
     return stat ? [{ ...station, stat }] : [];
   });
 
-  const metrics = ["star", "maxHotStreak", "maxColdStreak"] as const;
+  const metrics = ["totalStars", "allTimeHotStreak", "allTimeColdStreak"] as const;
 
   const [starArr, maxHotStreakArr, maxColdStreakArr] = metrics.map((metric) =>
     rankStations(stations, metric),

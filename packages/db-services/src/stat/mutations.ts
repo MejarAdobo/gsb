@@ -14,12 +14,12 @@ export const createStat = async (id: string) =>
 // Update a stat
 export const updateStat = async (
   id: string,
-  star: number,
-  hotStreak: number,
-  coldStreak: number,
+  currentHotStreak: number,
+  currentColdStreak: number,
   totalStars: number,
-  maxHotStreak: number,
-  maxColdStreak: number,
+  allTimeHotStreak: number,
+  allTimeColdStreak: number,
+  annualStars: number,
   annualMaxHotStreak: number,
   annualMaxColdStreak: number,
   lastStarDate: string | null,
@@ -27,12 +27,12 @@ export const updateStat = async (
   db
     .update(stats)
     .set({
-      star,
-      hotStreak,
-      coldStreak,
+      currentHotStreak,
+      currentColdStreak,
       totalStars,
-      maxHotStreak,
-      maxColdStreak,
+      allTimeHotStreak,
+      allTimeColdStreak,
+      annualStars,
       annualMaxHotStreak,
       annualMaxColdStreak,
       lastStarDate,

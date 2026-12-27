@@ -12,7 +12,7 @@
   </div>
   {#if metric === "star"}
     <div class="star-amount">
-      <p>{station.stat.star}</p>
+      <p>{station.stat.totalStars}</p>
       <Star />
     </div>
   {:else if metric === "maxHotStreak"}
@@ -20,14 +20,14 @@
       {#if station.starStatus}
         <Flame />
       {/if}
-      <p>{station.stat.maxHotStreak} <span>Days</span></p>
+      <p>{station.stat.allTimeHotStreak} <span>Days</span></p>
     </div>
   {:else if metric === "maxColdStreak"}
     <div class="streak-status">
       {#if !station.starStatus}
         <Snowflake />
       {/if}
-      <p>{station.stat.maxColdStreak} <span>Days</span></p>
+      <p>{station.stat.allTimeColdStreak} <span>Days</span></p>
     </div>
   {/if}
 </div>
