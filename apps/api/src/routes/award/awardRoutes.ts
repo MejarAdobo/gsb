@@ -25,7 +25,7 @@ export const getOne: RouteConfig = createRoute({
   path: "/award/{id}",
   request: {
     params: z.object({
-      id: z.string(),
+      id: z.coerce.number().int(),
     }),
   },
   responses: {
