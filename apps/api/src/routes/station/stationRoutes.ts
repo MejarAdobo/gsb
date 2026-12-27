@@ -10,7 +10,7 @@ export const list: RouteConfig = createRoute({
     200: {
       content: {
         "application/json": {
-          schema: stationSelectSchema,
+          schema: z.array(stationSelectSchema),
         },
       },
     },
