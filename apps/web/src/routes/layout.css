@@ -1,12 +1,43 @@
+/* ---------- Font ---------- */
+
 @font-face {
   font-family: "Geist";
   src: url("/Geist.woff2");
-  font-style: normal;
 }
+
+/* ---------- Colours and sizes ---------- */
 
 :root {
   --max-width: 1500px;
+
+  /* Change --black and the card and row shades follow */
+  --black: oklch(0.1703 0.0038 164.54);
+  --color-page: var(--black);
+  --color-card: oklch(from var(--black) calc(l + 0.03) c h);
+  --color-row: oklch(from var(--black) calc(l + 0.06) c h);
+
+  /* Cream #FFFCE1, muted is the same cream but darker */
+  --color-text: oklch(0.9863 0.0353 101.83);
+  --color-text-muted: oklch(from var(--color-text) 0.73 c h);
+
+  --color-star: oklch(0.8276 0.1397 80.71);
+  --color-hot: oklch(0.7369 0.1447 53.98);
+  --color-cold: oklch(0.705 0.1307 228.36);
 }
+
+/* Each leaderboard only picks its accent colour here */
+[data-metric="star"] {
+  --accent: var(--color-star);
+}
+[data-metric="maxHotStreak"] {
+  --accent: var(--color-hot);
+}
+[data-metric="maxColdStreak"] {
+  --accent: var(--color-cold);
+}
+
+/* ---------- Reset ---------- */
+/* Copy this from https://piccalil.li/blog/a-more-modern-css-reset/ */
 
 *,
 *::before,
@@ -14,298 +45,19 @@
   box-sizing: border-box;
 }
 
-.nav {
-  display: grid;
-  grid-template-columns: auto auto;
-  --py: 1em;
-  --px: calc(var(--py) + (1lh - 1cap));
-  gap: calc(var(--px) / 1.9) calc(var(--px) + var(--py) / 3);
-  justify-content: space-between;
-  padding: var(--py) var(--px);
-  background-color: oklch(0.2719 0.0063 258.36);
-  width: min(100% - 2rem, var(--max-width));
-  margin-inline: auto;
-  padding-inline: 1rem;
-  border-radius: var(--px);
-  corner-shape: squircle;
-  color: oklch(0.9863 0.0353 101.83);
-  align-items: center;
-
-  a {
-    text-decoration: none;
-    font-weight: 525;
-  }
-
-  nav {
-    display: flex;
-    gap: calc(var(--px) + 2rem);
-    font-size: clamp(0.5rem, 2vw + 0.5rem, 1rem);
-
-    a:first-child {
-      &:hover {
-        text-decoration: overline oklch(0.5472 0.1804 26.11) 6px;
-      }
-    }
-
-    a:nth-child(2) {
-      &:hover {
-        text-decoration: overline oklch(0.6425 0.117 136.26) 6px;
-      }
-    }
-
-    a:nth-child(3) {
-      &:hover {
-        text-decoration: overline oklch(0.4564 0.1484 260.75) 6px;
-      }
-    }
-  }
-}
-
-.nav > :first-child {
-  font-weight: 600;
-  font-size: clamp(1rem, 2vw + 1rem, 1.5rem);
-}
-
-.page {
-  width: min(100% - 2rem, var(--max-width));
-  margin-inline: auto;
-}
-
-.page-title {
-  padding: 0.1em 0.5em;
-  justify-content: start;
-  color: oklch(0.9863 0.0353 101.83);
-  font-size: clamp(1.5rem, 2vw + 1rem, 2rem);
-}
-
-.lucide {
-  color: currentColor;
-  width: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
-  height: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
-  stroke-width: 3.5;
-}
-
-.lucide * {
-  vector-effect: non-scaling-stroke;
-}
-
-.leaderboard {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  --py: 2.5em;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
-  gap: calc(var(--px) / 2) 1.5rem;
-  padding: var(--py) var(--px);
-  padding-inline: 0;
-}
-
-.leaderboard-error {
-  --py: 1em;
-  padding: var(--py);
-  text-align: center;
-  color: oklch(0.9863 0.0353 101.83);
-
-  h2 {
-    color: oklch(0.9863 0.0353 101.83);
-    font-size: clamp(1rem, 2vw + 1rem, 1.5rem);
-    font-weight: 600;
-  }
-
-  p {
-    color: oklch(0.8 0.0041 91.45);
-    font-size: clamp(0.5rem, 2vw + 0.5rem, 1rem);
-    font-weight: 500;
-  }
-}
-
-.leaderboard-error .lucide {
-  --icon-size: clamp(2rem, 5vw + 1rem, 3rem);
-}
-
-.leaderboard-card {
-  display: grid;
-  --py: 0.75em;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
-  gap: var(--px);
-  padding-block: calc(var(--px) + var(--py));
-  padding-inline: var(--px);
-  background-color: oklch(0.2719 0.0063 258.36);
-  border-radius: var(--px);
-  corner-shape: squircle;
-  width: 100%;
-}
-
-.leaderboard-title {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  text-box: trim-start cap alphabetic;
-  font-size: clamp(1rem, 2vw + 1rem, 1.2rem);
-
-  &[data-metric="star"] {
-    color: oklch(0.8276 0.1397 80.71);
-  }
-  &[data-metric="maxHotStreak"] {
-    color: oklch(0.7369 0.1447 53.98);
-  }
-  &[data-metric="maxColdStreak"] {
-    color: oklch(0.6905 0.1307 228.36);
-  }
-
-  h2 {
-    margin-top: 0;
-    font-weight: 600;
-  }
-}
-
-.leaderboard-title .lucide {
-  --icon-size: clamp(1rem, 2vw + 1rem, 2.5rem);
-  fill: currentColor;
-}
-
-.station {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  --py: .9em;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
-  gap: var(--py);
-  padding: var(--py) var(--px);
-  border-radius: var(--px);
-  corner-shape: squircle;
-  color: oklch(0.9863 0.0353 101.83);
-  background-color: oklch(0.3053 0.0055 271.23);
-
-  div:first-child {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--px);
-  }
-
-  p {
-    font-variant-numeric: tabular-nums;
-    min-width: 2ch;
-    text-align: right;
-    font-weight: 500;
-  }
-  span {
-    font-weight: 450;
-  }
-
-  div > h2:first-child,
-  a {
-    font-weight: 700;
-  }
-
-  div > h2:last-child {
-    font-weight: 450;
-  }
-
-  &[data-rank="1"] {
-    &[data-metric="star"] {
-      background-color: oklch(0.8276 0.1397 80.71 / 0.67);
-      color: oklch(1 0.1397 80.71);
-    }
-    &[data-metric="maxHotStreak"] {
-      background-color: oklch(0.7369 0.1447 53.98 / 0.67);
-      color: oklch(1 0.1447 53.98);
-    }
-    &[data-metric="maxColdStreak"] {
-      background-color: oklch(0.6905 0.1307 228.36 / 0.67);
-      color: oklch(1 0.1307 228.36);
-    }
-  }
-
-  &[data-rank="2"] {
-    &[data-metric="star"] {
-      background-color: oklch(0.8276 0.1397 80.71 / 0.37);
-      color: oklch(1 0.1397 80.71);
-    }
-    &[data-metric="maxHotStreak"] {
-      background-color: oklch(0.7369 0.1447 53.98 / 0.37);
-      color: oklch(1 0.1447 53.98);
-    }
-    &[data-metric="maxColdStreak"] {
-      background-color: oklch(0.6905 0.1307 228.36 / 0.37);
-      color: oklch(1 0.1307 228.36);
-    }
-  }
-
-  &[data-rank="3"] {
-    &[data-metric="star"] {
-      background-color: oklch(0.8276 0.1397 80.71 / 0.27);
-      color: oklch(1 0.1397 80.71);
-    }
-    &[data-metric="maxHotStreak"] {
-      background-color: oklch(0.7369 0.1447 53.98 / 0.27);
-      color: oklch(1 0.1447 53.98);
-    }
-    &[data-metric="maxColdStreak"] {
-      background-color: oklch(0.6905 0.1307 228.36 / 0.27);
-      color: oklch(1 0.1307 228.36);
-    }
-  }
-
-  div {
-    display: flex;
-    flex-direction: row;
-    gap: var(--px);
-  }
-
-  h2,
-  a {
-    font-size: clamp(1.25rem, 2vw + 1rem, 1.5rem);
-  }
-
-  p {
-    font-size: clamp(1rem, 2vw + 1rem, 1.25rem);
-    font-weight: bolder;
-  }
-
-  h2,
-  p,
-  a {
-    margin: 0;
-  }
-
-  a {
-    text-decoration: none;
-  }
-}
-
-.station .star-amount {
-  display: flex;
-  align-items: center;
-  gap: 0.67rem;
-}
-
-.star-amount .lucide {
-  --icon-size: clamp(1rem, 2vw + 1rem, 1.5rem);
-  fill: currentColor;
-}
-
-.station .streak-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.streak-status .lucide {
-  --icon-size: clamp(1rem, 2vw + .5rem, 1.25rem);
-  stroke-width: 2;
-  fill: currentColor;
-}
-
-/* Copy this from https://piccalil.li/blog/a-more-modern-css-reset/ */
-/* Prevent font size inflation */
 html {
+  /* Prevent font size inflation */
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
-  background-color: oklch(0.1703 0.0038 164.54);
+  color: var(--color-text);
+  background-color: var(--color-page);
   font-family: "Geist";
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.5;
 }
 
 /* Remove default margin in favour of better control in authored CSS */
@@ -314,12 +66,6 @@ h1,
 h2,
 h3 {
   margin-block-end: 0;
-}
-
-/* Set core body defaults */
-body {
-  min-height: 100dvh;
-  line-height: 1.5;
 }
 
 /* Set shorter line heights on headings and interactive elements */
@@ -337,9 +83,8 @@ h3 {
   text-wrap: balance;
 }
 
-/* A elements that don't have a class get default styles */
+/* Links use the text colour around them instead of the default blue */
 a:not([class]) {
-  text-decoration-skip-ink: auto;
   color: currentColor;
 }
 
@@ -360,4 +105,216 @@ select {
 /* Anything that has been anchored to should have extra scroll margin */
 :target {
   scroll-margin-block: 5ex;
+}
+
+/* ---------- Icons ---------- */
+/* Set --icon-size on a parent's .lucide to change the size */
+
+.lucide {
+  width: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
+  height: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
+  stroke-width: 3.5;
+
+  * {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+/* ---------- Nav bar ---------- */
+
+.nav {
+  --py: 1em;
+  --px: calc(var(--py) + (1lh - 1cap));
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: calc(var(--px) + var(--py) / 3);
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+  padding: var(--py) 1rem;
+  border-radius: var(--px);
+  corner-shape: squircle;
+  background-color: var(--color-card);
+
+  a {
+    font-weight: 525;
+    text-decoration: none;
+  }
+
+  /* Site name */
+  > a {
+    font-size: clamp(1rem, 2vw + 1rem, 1.5rem);
+    font-weight: 600;
+  }
+
+  nav {
+    display: flex;
+    gap: calc(var(--px) + 2rem);
+    font-size: clamp(0.5rem, 2vw + 0.5rem, 1rem);
+
+    a {
+      color: var(--color-text-muted);
+
+      &:hover {
+        color: var(--color-text);
+      }
+    }
+  }
+}
+
+/* ---------- Page ---------- */
+
+.page {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.page-title {
+  padding: 0.1em 0.5em;
+  font-size: clamp(1.5rem, 2vw + 1rem, 2rem);
+}
+
+/* ---------- Leaderboard ---------- */
+
+.leaderboard {
+  --py: 2.5em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: calc(var(--px) / 2) 1.5rem;
+  padding-block: var(--py);
+}
+
+.leaderboard-card {
+  --py: 0.75em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  display: grid;
+  gap: var(--px);
+  padding: calc(var(--px) + var(--py)) var(--px);
+  border-radius: var(--px);
+  corner-shape: squircle;
+  background-color: var(--color-card);
+}
+
+.leaderboard-title {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-box: trim-start cap alphabetic;
+  color: var(--accent);
+  font-size: clamp(1rem, 2vw + 1rem, 1.2rem);
+
+  h2 {
+    margin-top: 0;
+    font-weight: 600;
+  }
+
+  .lucide {
+    --icon-size: clamp(1rem, 2vw + 1rem, 2.5rem);
+    fill: currentColor;
+  }
+}
+
+.leaderboard-error {
+  padding: 1em;
+  text-align: center;
+
+  h2 {
+    font-size: clamp(1rem, 2vw + 1rem, 1.5rem);
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--color-text-muted);
+    font-size: clamp(0.5rem, 2vw + 0.5rem, 1rem);
+    font-weight: 500;
+  }
+
+  .lucide {
+    --icon-size: clamp(2rem, 5vw + 1rem, 3rem);
+  }
+}
+
+/* ---------- Station row ---------- */
+
+.station {
+  --py: 0.9em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--py);
+  padding: var(--py) var(--px);
+  border-radius: var(--px);
+  corner-shape: squircle;
+  background-color: var(--color-row);
+
+  /* The top 3 use light accent text, 1st has a rich background and 2nd and 3rd a faded one */
+  &:is([data-rank="1"], [data-rank="2"], [data-rank="3"]) {
+    color: oklch(from var(--accent) 1 c h);
+  }
+  &[data-rank="1"] {
+    background-color: oklch(from var(--accent) 0.41 calc(c * 0.7) h);
+  }
+  &[data-rank="2"] {
+    background-color: oklch(from var(--accent) l c h / 0.22);
+  }
+  &[data-rank="3"] {
+    background-color: oklch(from var(--accent) l c h / 0.12);
+  }
+
+  /* Left side has the rank and name, right side has the number and icon */
+  div {
+    display: flex;
+    align-items: center;
+    gap: var(--px);
+  }
+
+  h2,
+  a {
+    font-size: clamp(1.25rem, 2vw + 1rem, 1.5rem);
+    font-weight: 700;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  p {
+    min-width: 2ch;
+    text-align: right;
+    font-size: clamp(1rem, 2vw + 1rem, 1.25rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The word "Days" */
+  span {
+    font-weight: 450;
+  }
+
+  .star-amount {
+    gap: 0.67rem;
+
+    .lucide {
+      --icon-size: clamp(1rem, 2vw + 1rem, 1.5rem);
+      fill: currentColor;
+    }
+  }
+
+  .streak-status {
+    gap: 0.5rem;
+
+    .lucide {
+      --icon-size: clamp(1rem, 2vw + 0.5rem, 1.25rem);
+      stroke-width: 2;
+      fill: currentColor;
+    }
+  }
 }
