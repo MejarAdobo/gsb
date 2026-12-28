@@ -1,5 +1,6 @@
 <script lang="ts">
   import favicon from "#lib/assets/favicon.svg";
+  import BackToTop from "#lib/components/BackToTop.svelte";
   import NavBar from "#lib/components/NavBar.svelte";
   import "./layout.css";
 
@@ -13,3 +14,5 @@
 </svelte:head>
 
 {@render children()}
+
+<BackToTop />

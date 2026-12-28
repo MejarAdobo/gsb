@@ -7,11 +7,18 @@ import type { Stat } from "@gsb/db/schema/stat";
 import type { Station } from "@gsb/db/schema/station";
 
 type StationWithStat = Station & { stat: Stat };
+type Metric =
+  | "totalStars"
+  | "currentHotStreak"
+  | "currentColdStreak"
+  | "annualStars"
+  | "allTimeHotStreak"
+  | "allTimeColdStreak";
 
 // This rank the stations based on the metric, have Claude Sonnet 5.5 rework my function
 const rankStations = (
   stations: StationWithStat[],
-  metric: "totalStars" | "allTimeHotStreak" | "allTimeColdStreak",
+  metric: Metric,
   ranking: RankedStation[] | null | undefined,
 ) => {
   const statusById = new Map(ranking?.map((r) => [r.station, r.status]));
@@ -70,16 +77,27 @@ const getRanked = async (fetch: typeof globalThis.fetch) => {
   });
 
   return {
-    starArr: rankStations(stations, "totalStars", ranking?.starRanking),
-    maxHotStreakArr: rankStations(
+    totalStars: rankStations(stations, "totalStars", ranking?.starRanking),
+    currentHotStreak: rankStations(
       stations,
-      "allTimeHotStreak",
+      "currentHotStreak",
       ranking?.hotStreakRanking,
     ),
-    maxColdStreakArr: rankStations(
+    currentColdStreak: rankStations(
+      stations,
+      "currentColdStreak",
+      ranking?.coldStreakRanking,
+    ),
+    annualStars: rankStations(stations, "annualStars", ranking?.annualStarRanking),
+    allTimeHotStreak: rankStations(
+      stations,
+      "allTimeHotStreak",
+      ranking?.allTimeHotStreakRanking,
+    ),
+    allTimeColdStreak: rankStations(
       stations,
       "allTimeColdStreak",
-      ranking?.coldStreakRanking,
+      ranking?.allTimeColdStreakRanking,
     ),
   };
 };

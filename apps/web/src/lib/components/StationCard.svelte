@@ -19,24 +19,24 @@
     </div>
     <a href="/stations/station/{station.id}">{station.name}</a>
   </div>
-  {#if metric === "star"}
+  {#if metric.endsWith("Stars")}
     <div class="star-amount">
-      <p>{station.stat.totalStars}</p>
+      <p>{station.stat[metric]}</p>
       <Star />
     </div>
-  {:else if metric === "maxHotStreak"}
+  {:else if metric.endsWith("HotStreak")}
     <div class="streak-status">
       {#if station.starStatus}
         <Flame />
       {/if}
-      <p>{station.stat.allTimeHotStreak} <span>Days</span></p>
+      <p>{station.stat[metric]} <span>Days</span></p>
     </div>
-  {:else if metric === "maxColdStreak"}
+  {:else if metric.endsWith("ColdStreak")}
     <div class="streak-status">
       {#if !station.starStatus}
         <Snowflake />
       {/if}
-      <p>{station.stat.allTimeColdStreak} <span>Days</span></p>
+      <p>{station.stat[metric]} <span>Days</span></p>
     </div>
   {/if}
 </div>

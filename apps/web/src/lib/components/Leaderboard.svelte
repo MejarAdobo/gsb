@@ -7,7 +7,7 @@
   let { title, metric, stations } = $props();
 
   const Icon = $derived(
-    metric === "star" ? Star : metric === "maxHotStreak" ? Flame : Snowflake,
+    metric.endsWith("Stars") ? Star : metric.endsWith("HotStreak") ? Flame : Snowflake,
   );
 </script>
 
