@@ -79,14 +79,6 @@ p {
   margin: 0;
 }
 
-/* Set shorter line heights on headings and interactive elements */
-h1,
-h2,
-button,
-label {
-  line-height: 1.1;
-}
-
 /* Balance text wrapping on headings */
 h1,
 h2,
@@ -122,8 +114,8 @@ select {
 /* Set --icon-size on a parent's .lucide to change the size */
 
 .lucide {
-  width: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
-  height: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
+  width: var(--icon-size, min(2vw + 1rem, 1.5rem));
+  height: auto;
   flex-shrink: 0;
   stroke-width: 3.5;
 
@@ -132,22 +124,35 @@ select {
   }
 }
 
+/* ---------- Shared ---------- */
+
+/* Centred with the same width */
+.nav,
+.page {
+  width: min(100% - 2 * var(--space), var(--max-width));
+  margin: var(--space) auto;
+}
+
+/* Rounded boxes, each one sets its own --py */
+.leaderboard-card,
+.station {
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  border-radius: var(--px);
+  corner-shape: squircle;
+}
+
 /* ---------- Nav bar ---------- */
 
 .nav {
-  --py: 1em;
-  --px: calc(var(--py) + (1lh - 1cap));
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 0.25rem var(--space);
-  width: min(100% - 2 * var(--space), var(--max-width));
-  margin: var(--space) auto;
-  padding: var(--py) 1rem;
-  border-radius: var(--px);
-  corner-shape: squircle;
-  background-color: var(--color-card);
+  gap: 0.75rem;
+
+  /* Same side padding as the page title so they line up */
+  > * {
+    padding: 1rem;
+  }
 
   a {
     text-decoration: none;
@@ -161,8 +166,8 @@ select {
   nav {
     display: flex;
     flex-wrap: wrap;
-    /* Closer together on phones so the links fit */
-    column-gap: clamp(1rem, 5vw, 3.75rem);
+    align-items: center;
+    column-gap: min(5vw, 3.75rem);
     font: var(--title-medium);
     letter-spacing: 0.15px;
 
@@ -173,15 +178,116 @@ select {
         color: var(--color-text);
       }
     }
+
+    /* On phones the links are a full page that slides in from the right */
+    @media (width < 40rem) {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      flex-flow: column;
+      justify-content: safe center;
+      align-items: stretch;
+      /* Scrolls on short screens, but not sideways while the links slide in */
+      overflow: hidden auto;
+      /* The top space keeps the links below the site name and menu button */
+      padding: 6.75rem var(--space) var(--space);
+      background-color: var(--color-page);
+      font: var(--headline-large);
+
+      a {
+        padding: 0.75rem 1rem;
+        color: var(--color-text);
+      }
+
+      &:not(.open) {
+        visibility: hidden;
+        translate: 100%;
+
+        a {
+          opacity: 0;
+          translate: 2rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          translate 350ms ease,
+          visibility 350ms;
+
+        /* The links come in one by one once the page is mostly in */
+        &.open a {
+          transition:
+            opacity 250ms ease,
+            translate 250ms ease;
+          transition-delay: 200ms;
+
+          &:nth-child(2) {
+            transition-delay: 260ms;
+          }
+          &:nth-child(3) {
+            transition-delay: 320ms;
+          }
+        }
+      }
+    }
+  }
+
+  /* Keeps the site name and menu button above the menu page */
+  > :not(nav) {
+    z-index: 2;
+  }
+}
+
+/* While the menu page is open, stop the page behind it from scrolling or being tabbed to */
+@media (width < 40rem) {
+  html:has(#nav-links.open) {
+    overflow: hidden;
+  }
+  .nav:has(.open) ~ .page {
+    visibility: hidden;
+    /* Waits until the menu page has covered it */
+    transition: visibility 0s 350ms;
+  }
+}
+
+/* Only shown on phones */
+.hamburger {
+  display: none;
+  place-items: center;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  @media (width < 40rem) {
+    display: grid;
+  }
+
+  /* Stack both icons in the same spot, then spin and fade from one to the other */
+  .lucide {
+    grid-area: 1 / 1;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 250ms ease,
+        rotate 250ms ease,
+        scale 250ms ease;
+    }
+  }
+
+  &[aria-expanded="false"] .lucide-x {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.5;
+  }
+  &[aria-expanded="true"] .lucide-menu {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.5;
   }
 }
 
 /* ---------- Page ---------- */
-
-.page {
-  width: min(100% - 2 * var(--space), var(--max-width));
-  margin: var(--space) auto;
-}
 
 .page-title {
   margin-block-end: var(--space);
@@ -199,14 +305,11 @@ select {
 
 .leaderboard-card {
   --py: 0.75em;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
   display: grid;
   /* Stops the rows stretching when another card is taller */
   align-content: start;
   gap: var(--px);
   padding: var(--px);
-  border-radius: var(--px);
-  corner-shape: squircle;
   background-color: var(--color-card);
 }
 
@@ -222,7 +325,7 @@ select {
   }
 
   .lucide {
-    --icon-size: clamp(1rem, 2vw + 1rem, 2.5rem);
+    --icon-size: min(2vw + 1rem, 2.5rem);
     fill: currentColor;
   }
 }
@@ -245,7 +348,7 @@ select {
   }
 
   .lucide {
-    --icon-size: clamp(2rem, 5vw + 1rem, 3rem);
+    --icon-size: min(5vw + 1rem, 3rem);
   }
 }
 
@@ -253,14 +356,11 @@ select {
 
 .station {
   --py: 0.9rem;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--py);
   padding: var(--py) var(--px);
-  border-radius: var(--px);
-  corner-shape: squircle;
   background-color: var(--color-row);
   font: var(--title-large);
   /* Every number is the same width so the names line up */
@@ -312,18 +412,12 @@ select {
     gap: var(--space-icon);
   }
 
-  .star-amount {
-    .lucide {
-      --icon-size: clamp(1rem, 2vw + 1rem, 1.5rem);
-      fill: currentColor;
-    }
+  .lucide {
+    fill: currentColor;
   }
 
-  .streak-status {
-    .lucide {
-      --icon-size: clamp(1rem, 2vw + 0.5rem, 1.25rem);
-      stroke-width: 2;
-      fill: currentColor;
-    }
+  .streak-status .lucide {
+    --icon-size: clamp(1rem, 2vw + 0.5rem, 1.25rem);
+    stroke-width: 2;
   }
 }
