@@ -1,0 +1,15 @@
+# Installed or built again inside the image
+**/node_modules
+**/build
+**/.svelte-kit
+**/.turbo
+**/stats.html
+
+# Secrets, docker-compose passes these in when the containers start
+**/.env
+**/.env.*
+!**/.env.example
+
+# Not needed to build
+.git
+**/*.md
