@@ -32,6 +32,10 @@
   --color-star: oklch(0.8276 0.1397 80.71);
   --color-hot: oklch(0.7369 0.1447 53.98);
   --color-cold: oklch(0.705 0.1307 228.36);
+
+  /* Lighter shades of #6B9D53 and #C43533 so the arrows are readable on the rows */
+  --color-up: oklch(0.8 0.117 136.26);
+  --color-down: oklch(0.76 0.142 26.11);
 }
 
 /* Each leaderboard only picks its accent colour here */
@@ -359,7 +363,7 @@ select {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--py);
+  gap: 0.5rem;
   padding: var(--py) var(--px);
   background-color: var(--color-row);
   font: var(--title-large);
@@ -384,7 +388,8 @@ select {
   div {
     display: flex;
     align-items: center;
-    gap: var(--px);
+    /* Closer together on phones so the row stays on one line */
+    gap: min(2.5vw, var(--px));
   }
 
   h2 {
@@ -407,6 +412,7 @@ select {
     line-height: 1;
   }
 
+  .rank,
   .star-amount,
   .streak-status {
     gap: var(--space-icon);
@@ -414,6 +420,22 @@ select {
 
   .lucide {
     fill: currentColor;
+  }
+
+  /* Shows if the station moved up or down */
+  .rank .lucide {
+    --icon-size: 1rem;
+    fill: none;
+  }
+  .lucide-chevron-up {
+    color: var(--color-up);
+  }
+  .lucide-chevron-down {
+    color: var(--color-down);
+  }
+  /* If another station in the card has an arrow, leave the same space so the ranks line up */
+  .leaderboard-card:has(.rank .lucide) & .rank:not(:has(.lucide)) {
+    padding-inline-start: calc(1rem + var(--space-icon));
   }
 
   .streak-status .lucide {
