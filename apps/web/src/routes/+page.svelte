@@ -1,10 +1,18 @@
 <script lang="ts">
+  import { refreshAll } from "$app/navigation";
   import Leaderboard from "#lib/components/Leaderboard.svelte";
 
   import type { PageProps } from "./$types";
 
   let { data }: PageProps = $props();
+
+  // Get the latest data when the user comes back to an old tab
+  const refreshWhenVisible = () => {
+    if (document.visibilityState === "visible") refreshAll();
+  };
 </script>
+
+<svelte:document onvisibilitychange={refreshWhenVisible} />
 
 <svelte:head>
   <title>Home</title>
