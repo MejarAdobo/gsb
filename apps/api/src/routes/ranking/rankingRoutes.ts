@@ -17,6 +17,9 @@ const rankingSelectSchema = rankingDataSelectSchema.extend({
   starRanking: rankedStations,
   hotStreakRanking: rankedStations,
   coldStreakRanking: rankedStations,
+  annualStarRanking: rankedStations,
+  allTimeHotStreakRanking: rankedStations,
+  allTimeColdStreakRanking: rankedStations,
 });
 
 export const list = createRoute({
