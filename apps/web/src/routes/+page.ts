@@ -2,31 +2,55 @@ import { browser } from "$app/env";
 import { error } from "@sveltejs/kit";
 
 import type { PageLoad } from "./$types";
+import type { RankedStation, RankingData } from "@gsb/db/schema/ranking";
 import type { Stat } from "@gsb/db/schema/stat";
 import type { Station } from "@gsb/db/schema/station";
 
 type StationWithStat = Station & { stat: Stat };
+type Metric =
+  | "totalStars"
+  | "currentHotStreak"
+  | "currentColdStreak"
+  | "annualStars"
+  | "allTimeHotStreak"
+  | "allTimeColdStreak";
 
 // This rank the stations based on the metric, have Claude Sonnet 5.5 rework my function
 const rankStations = (
   stations: StationWithStat[],
-  metric: "totalStars" | "allTimeHotStreak" | "allTimeColdStreak",
+  metric: Metric,
+  ranking: RankedStation[] | null | undefined,
 ) => {
+  const statusById = new Map(ranking?.map((r) => [r.station, r.status]));
   const sorted = stations.toSorted((a, b) => b.stat[metric] - a.stat[metric]);
   let rank = 1;
 
   return sorted.map((station, index) => {
     if (index > 0 && station.stat[metric] !== sorted[index - 1].stat[metric])
       rank = index + 1;
-    return Object.assign({}, station, { rank });
+    return Object.assign({}, station, { rank, status: statusById.get(station.id) });
   });
+};
+
+// The rank icons are only extra, so the page still loads without them if this fails
+const getLatestRanking = async (
+  fetch: typeof globalThis.fetch,
+  url: string,
+): Promise<RankingData | undefined> => {
+  try {
+    const res = await fetch(`${url}/ranking/latest`);
+    return res.ok ? await res.json() : undefined;
+  } catch {
+    return undefined;
+  }
 };
 
 const getRanked = async (fetch: typeof globalThis.fetch) => {
   const URL = "https://api.momoy.ca";
-  const [statRes, stationRes] = await Promise.all([
+  const [statRes, stationRes, ranking] = await Promise.all([
     fetch(`${URL}/stat`),
     fetch(`${URL}/station`),
+    getLatestRanking(fetch, URL),
   ]);
 
   if (!statRes.ok || !stationRes.ok) {
@@ -52,13 +76,30 @@ const getRanked = async (fetch: typeof globalThis.fetch) => {
     return stat ? [{ ...station, stat }] : [];
   });
 
-  const metrics = ["totalStars", "allTimeHotStreak", "allTimeColdStreak"] as const;
-
-  const [starArr, maxHotStreakArr, maxColdStreakArr] = metrics.map((metric) =>
-    rankStations(stations, metric),
-  );
-
-  return { starArr, maxHotStreakArr, maxColdStreakArr };
+  return {
+    totalStars: rankStations(stations, "totalStars", ranking?.starRanking),
+    currentHotStreak: rankStations(
+      stations,
+      "currentHotStreak",
+      ranking?.hotStreakRanking,
+    ),
+    currentColdStreak: rankStations(
+      stations,
+      "currentColdStreak",
+      ranking?.coldStreakRanking,
+    ),
+    annualStars: rankStations(stations, "annualStars", ranking?.annualStarRanking),
+    allTimeHotStreak: rankStations(
+      stations,
+      "allTimeHotStreak",
+      ranking?.allTimeHotStreakRanking,
+    ),
+    allTimeColdStreak: rankStations(
+      stations,
+      "allTimeColdStreak",
+      ranking?.allTimeColdStreakRanking,
+    ),
+  };
 };
 
 let cache: Awaited<ReturnType<typeof getRanked>> | undefined;

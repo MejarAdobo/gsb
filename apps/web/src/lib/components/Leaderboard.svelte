@@ -7,7 +7,7 @@
   let { title, metric, stations } = $props();
 
   const Icon = $derived(
-    metric === "star" ? Star : metric === "maxHotStreak" ? Flame : Snowflake,
+    metric.endsWith("Stars") ? Star : metric.endsWith("HotStreak") ? Flame : Snowflake,
   );
 </script>
 
@@ -18,7 +18,7 @@
   </div>
   {#if stations.length === 0}
     <div class="leaderboard-error">
-      <SearchX data-metric={metric} />
+      <SearchX />
       <h2>No Station Found</h2>
       <p>Something went wrong. Please try again later.</p>
     </div>

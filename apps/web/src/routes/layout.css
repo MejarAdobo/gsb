@@ -1,12 +1,58 @@
+/* ---------- Font ---------- */
+
 @font-face {
   font-family: "Geist";
   src: url("/Geist.woff2");
-  font-style: normal;
 }
+
+/* ---------- Colours and sizes ---------- */
 
 :root {
   --max-width: 1500px;
+
+  /* Space around the page and between the nav, title and cards */
+  --space: 1.5rem;
+  /* Space between an icon and its text */
+  --space-icon: 0.5rem;
+
+  --headline-large: 600 2rem / 2.5rem "Geist";
+  --headline-medium: 600 1.75rem / 2.25rem "Geist";
+  --title-large: 600 1.375rem / 1.75rem "Geist";
+  --title-medium: 600 1rem / 1.5rem "Geist";
+  --body-large: 400 1rem / 1.5rem "Geist";
+
+  --black: oklch(0.1703 0.0038 164.54);
+  --color-page: var(--black);
+  --color-card: oklch(from var(--black) calc(l + 0.03) c h);
+  --color-row: oklch(from var(--black) calc(l + 0.06) c h);
+  --color-row-hover: oklch(from var(--black) calc(l + 0.1) c h);
+  --color-button: oklch(from var(--black) calc(l + 0.14) c h);
+  --color-button-hover: oklch(from var(--black) calc(l + 0.2) c h);
+
+  --color-text: oklch(0.9863 0.0353 101.83);
+  --color-text-muted: oklch(from var(--color-text) 0.73 c h);
+
+  --color-star: oklch(0.8276 0.1397 80.71);
+  --color-hot: oklch(0.7369 0.1447 53.98);
+  --color-cold: oklch(0.705 0.1307 228.36);
+
+  /* Lighter shades of #6B9D53 and #C43533 so the arrows are readable on the rows */
+  --color-up: oklch(0.8 0.117 136.26);
+  --color-down: oklch(0.76 0.142 26.11);
 }
+
+/* Each leaderboard picks its accent colour by how its metric name ends, such as currentHotStreak */
+[data-metric$="Stars"] {
+  --accent: var(--color-star);
+}
+[data-metric$="HotStreak"] {
+  --accent: var(--color-hot);
+}
+[data-metric$="ColdStreak"] {
+  --accent: var(--color-cold);
+}
+
+/* Copy this from https://piccalil.li/blog/a-more-modern-css-reset/ */
 
 *,
 *::before,
@@ -14,320 +60,30 @@
   box-sizing: border-box;
 }
 
-.nav {
-  display: grid;
-  grid-template-columns: auto auto;
-  --py: 1em;
-  --px: calc(var(--py) + (1lh - 1cap));
-  gap: calc(var(--px) / 1.9) calc(var(--px) + var(--py) / 3);
-  justify-content: space-between;
-  padding: var(--py) var(--px);
-  background-color: oklch(0.2719 0.0063 258.36);
-  width: min(100% - 2rem, var(--max-width));
-  margin-inline: auto;
-  padding-inline: 1rem;
-  border-radius: var(--px);
-  corner-shape: squircle;
-  color: oklch(0.9863 0.0353 101.83);
-  align-items: center;
-
-  a {
-    text-decoration: none;
-    font-weight: 525;
-  }
-
-  nav {
-    display: flex;
-    gap: calc(var(--px) + 2rem);
-    font-size: clamp(0.5rem, 2vw + 0.5rem, 1rem);
-
-    a:first-child {
-      &:hover {
-        text-decoration: overline oklch(0.5472 0.1804 26.11) 6px;
-      }
-    }
-
-    a:nth-child(2) {
-      &:hover {
-        text-decoration: overline oklch(0.6425 0.117 136.26) 6px;
-      }
-    }
-
-    a:nth-child(3) {
-      &:hover {
-        text-decoration: overline oklch(0.4564 0.1484 260.75) 6px;
-      }
-    }
-  }
-}
-
-.nav > :first-child {
-  font-weight: 600;
-  font-size: clamp(1rem, 2vw + 1rem, 1.5rem);
-}
-
-.page {
-  width: min(100% - 2rem, var(--max-width));
-  margin-inline: auto;
-}
-
-.page-title {
-  padding: 0.1em 0.5em;
-  justify-content: start;
-  color: oklch(0.9863 0.0353 101.83);
-  font-size: clamp(1.5rem, 2vw + 1rem, 2rem);
-}
-
-.lucide {
-  color: currentColor;
-  width: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
-  height: var(--icon-size, clamp(1rem, 2vw + 1rem, 2rem));
-  stroke-width: 3.5;
-}
-
-.lucide * {
-  vector-effect: non-scaling-stroke;
-}
-
-.leaderboard {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  --py: 2.5em;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
-  gap: calc(var(--px) / 2) 1.5rem;
-  padding: var(--py) var(--px);
-  padding-inline: 0;
-}
-
-.leaderboard-error {
-  --py: 1em;
-  padding: var(--py);
-  text-align: center;
-  color: oklch(0.9863 0.0353 101.83);
-
-  h2 {
-    color: oklch(0.9863 0.0353 101.83);
-    font-size: clamp(1rem, 2vw + 1rem, 1.5rem);
-    font-weight: 600;
-  }
-
-  p {
-    color: oklch(0.8 0.0041 91.45);
-    font-size: clamp(0.5rem, 2vw + 0.5rem, 1rem);
-    font-weight: 500;
-  }
-}
-
-.leaderboard-error .lucide {
-  --icon-size: clamp(2rem, 5vw + 1rem, 3rem);
-}
-
-.leaderboard-card {
-  display: grid;
-  --py: 0.75em;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
-  gap: var(--px);
-  padding-block: calc(var(--px) + var(--py));
-  padding-inline: var(--px);
-  background-color: oklch(0.2719 0.0063 258.36);
-  border-radius: var(--px);
-  corner-shape: squircle;
-  width: 100%;
-}
-
-.leaderboard-title {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  text-box: trim-start cap alphabetic;
-  font-size: clamp(1rem, 2vw + 1rem, 1.2rem);
-
-  &[data-metric="star"] {
-    color: oklch(0.8276 0.1397 80.71);
-  }
-  &[data-metric="maxHotStreak"] {
-    color: oklch(0.7369 0.1447 53.98);
-  }
-  &[data-metric="maxColdStreak"] {
-    color: oklch(0.6905 0.1307 228.36);
-  }
-
-  h2 {
-    margin-top: 0;
-    font-weight: 600;
-  }
-}
-
-.leaderboard-title .lucide {
-  --icon-size: clamp(1rem, 2vw + 1rem, 2.5rem);
-  fill: currentColor;
-}
-
-.station {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  --py: .9em;
-  --px: calc(var(--py) + (1lh - 1cap) / 2);
-  gap: var(--py);
-  padding: var(--py) var(--px);
-  border-radius: var(--px);
-  corner-shape: squircle;
-  color: oklch(0.9863 0.0353 101.83);
-  background-color: oklch(0.3053 0.0055 271.23);
-
-  div:first-child {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--px);
-  }
-
-  p {
-    font-variant-numeric: tabular-nums;
-    min-width: 2ch;
-    text-align: right;
-    font-weight: 500;
-  }
-  span {
-    font-weight: 450;
-  }
-
-  div > h2:first-child,
-  a {
-    font-weight: 700;
-  }
-
-  div > h2:last-child {
-    font-weight: 450;
-  }
-
-  &[data-rank="1"] {
-    &[data-metric="star"] {
-      background-color: oklch(0.8276 0.1397 80.71 / 0.67);
-      color: oklch(1 0.1397 80.71);
-    }
-    &[data-metric="maxHotStreak"] {
-      background-color: oklch(0.7369 0.1447 53.98 / 0.67);
-      color: oklch(1 0.1447 53.98);
-    }
-    &[data-metric="maxColdStreak"] {
-      background-color: oklch(0.6905 0.1307 228.36 / 0.67);
-      color: oklch(1 0.1307 228.36);
-    }
-  }
-
-  &[data-rank="2"] {
-    &[data-metric="star"] {
-      background-color: oklch(0.8276 0.1397 80.71 / 0.37);
-      color: oklch(1 0.1397 80.71);
-    }
-    &[data-metric="maxHotStreak"] {
-      background-color: oklch(0.7369 0.1447 53.98 / 0.37);
-      color: oklch(1 0.1447 53.98);
-    }
-    &[data-metric="maxColdStreak"] {
-      background-color: oklch(0.6905 0.1307 228.36 / 0.37);
-      color: oklch(1 0.1307 228.36);
-    }
-  }
-
-  &[data-rank="3"] {
-    &[data-metric="star"] {
-      background-color: oklch(0.8276 0.1397 80.71 / 0.27);
-      color: oklch(1 0.1397 80.71);
-    }
-    &[data-metric="maxHotStreak"] {
-      background-color: oklch(0.7369 0.1447 53.98 / 0.27);
-      color: oklch(1 0.1447 53.98);
-    }
-    &[data-metric="maxColdStreak"] {
-      background-color: oklch(0.6905 0.1307 228.36 / 0.27);
-      color: oklch(1 0.1307 228.36);
-    }
-  }
-
-  div {
-    display: flex;
-    flex-direction: row;
-    gap: var(--px);
-  }
-
-  h2,
-  a {
-    font-size: clamp(1.25rem, 2vw + 1rem, 1.5rem);
-  }
-
-  p {
-    font-size: clamp(1rem, 2vw + 1rem, 1.25rem);
-    font-weight: bolder;
-  }
-
-  h2,
-  p,
-  a {
-    margin: 0;
-  }
-
-  a {
-    text-decoration: none;
-  }
-}
-
-.station .star-amount {
-  display: flex;
-  align-items: center;
-  gap: 0.67rem;
-}
-
-.star-amount .lucide {
-  --icon-size: clamp(1rem, 2vw + 1rem, 1.5rem);
-  fill: currentColor;
-}
-
-.station .streak-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.streak-status .lucide {
-  --icon-size: clamp(1rem, 2vw + .5rem, 1.25rem);
-  stroke-width: 2;
-  fill: currentColor;
-}
-
-/* Copy this from https://piccalil.li/blog/a-more-modern-css-reset/ */
-/* Prevent font size inflation */
 html {
+  /* Prevent font size inflation */
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
-  background-color: oklch(0.1703 0.0038 164.54);
+  color: var(--color-text);
+  background-color: var(--color-page);
   font-family: "Geist";
+}
+
+body {
+  /* Keeps the nav margin inside the body so short pages do not scroll */
+  display: flow-root;
+  min-height: 100dvh;
+  line-height: 1.5;
 }
 
 /* Remove default margin in favour of better control in authored CSS */
 body,
 h1,
 h2,
-h3 {
-  margin-block-end: 0;
-}
-
-/* Set core body defaults */
-body {
-  min-height: 100dvh;
-  line-height: 1.5;
-}
-
-/* Set shorter line heights on headings and interactive elements */
-h1,
-h2,
-button,
-label {
-  line-height: 1.1;
+h3,
+p {
+  margin: 0;
 }
 
 /* Balance text wrapping on headings */
@@ -337,9 +93,8 @@ h3 {
   text-wrap: balance;
 }
 
-/* A elements that don't have a class get default styles */
+/* Links use the text colour around them instead of the default blue */
 a:not([class]) {
-  text-decoration-skip-ink: auto;
   color: currentColor;
 }
 
@@ -360,4 +115,437 @@ select {
 /* Anything that has been anchored to should have extra scroll margin */
 :target {
   scroll-margin-block: 5ex;
+}
+
+/* ---------- Icons ---------- */
+/* Set --icon-size on a parent's .lucide to change the size */
+
+.lucide {
+  width: var(--icon-size, min(2vw + 1rem, 1.5rem));
+  height: auto;
+  flex-shrink: 0;
+  stroke-width: 3.5;
+
+  * {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+/* ---------- Shared ---------- */
+
+/* Centred with the same width */
+.nav,
+.page {
+  width: min(100% - 2 * var(--space), var(--max-width));
+  margin: var(--space) auto;
+}
+
+/* Rounded boxes, each one sets its own --py */
+.leaderboard-card,
+.station,
+.back-to-top {
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  border-radius: var(--px);
+  corner-shape: squircle;
+}
+
+/* Hides text on the page but keeps it for screen readers and search engines */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Nav bar ---------- */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  /* Stays at the top while scrolling on phones, full width so the cards do not show beside it */
+  @media (width < 40rem) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    padding-inline: var(--space);
+    background-color: var(--color-page);
+
+    /* Fades the cards out as they scroll under the nav */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: var(--space);
+      background: linear-gradient(var(--color-page), transparent);
+      pointer-events: none;
+    }
+  }
+
+  /* Same side padding as the page title so they line up */
+  > * {
+    padding: 1rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* Site name */
+  > a {
+    font: var(--title-large);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: min(5vw, 3.75rem);
+    font: var(--title-medium);
+    letter-spacing: 0.15px;
+
+    a {
+      color: var(--color-text-muted);
+
+      &:hover {
+        color: var(--color-text);
+      }
+    }
+
+    /* On phones the links are a full page that slides in from the right */
+    @media (width < 40rem) {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      flex-flow: column;
+      justify-content: safe center;
+      align-items: stretch;
+      /* Scrolls on short screens, but not sideways while the links slide in */
+      overflow: hidden auto;
+      /* The top space keeps the links below the site name and menu button */
+      padding: 6.75rem var(--space) var(--space);
+      background-color: var(--color-page);
+      font: var(--headline-large);
+
+      a {
+        padding: 0.75rem 1rem;
+        color: var(--color-text);
+      }
+
+      &:not(.open) {
+        visibility: hidden;
+        translate: 100%;
+
+        a {
+          opacity: 0;
+          translate: 2rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          translate 350ms ease,
+          visibility 350ms;
+
+        /* The links come in one by one once the page is mostly in */
+        &.open a {
+          transition:
+            opacity 250ms ease,
+            translate 250ms ease;
+          transition-delay: 200ms;
+
+          &:nth-child(2) {
+            transition-delay: 260ms;
+          }
+          &:nth-child(3) {
+            transition-delay: 320ms;
+          }
+        }
+      }
+    }
+  }
+
+  /* Keeps the site name and menu button above the menu page */
+  > :not(nav) {
+    z-index: 2;
+  }
+}
+
+/* While the menu page is open, stop the page behind it from scrolling or being tabbed to */
+@media (width < 40rem) {
+  html:has(#nav-links.open) {
+    overflow: hidden;
+  }
+  .nav:has(.open) ~ :is(.page, .back-to-top) {
+    visibility: hidden;
+    /* Waits until the menu page has covered it */
+    transition: visibility 0s 350ms;
+  }
+}
+
+/* Only shown on phones */
+.hamburger {
+  display: none;
+  place-items: center;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  @media (width < 40rem) {
+    display: grid;
+  }
+
+  /* Stack both icons in the same spot, then spin and fade from one to the other */
+  .lucide {
+    grid-area: 1 / 1;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 250ms ease,
+        rotate 250ms ease,
+        scale 250ms ease;
+    }
+  }
+
+  &[aria-expanded="false"] .lucide-x {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.5;
+  }
+  &[aria-expanded="true"] .lucide-menu {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.5;
+  }
+}
+
+/* ---------- Back to top button ---------- */
+
+.back-to-top {
+  --py: 0.75rem;
+  position: fixed;
+  right: var(--space);
+  bottom: var(--space);
+  padding: var(--py);
+  border: none;
+  background-color: var(--color-button);
+  color: var(--color-text);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.4);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-button-hover);
+  }
+
+  &:not(.visible) {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 250ms ease,
+      translate 250ms ease,
+      visibility 250ms;
+  }
+
+  .lucide {
+    --icon-size: 1.5rem;
+    display: block;
+  }
+}
+
+/* ---------- Page ---------- */
+
+/* Room for the back to top button so it does not cover the last card */
+.page {
+  padding-block-end: calc(3rem + var(--space));
+}
+
+.page-title {
+  margin-block-end: var(--space);
+  padding-inline: 1rem;
+  font: var(--headline-large);
+}
+
+/* ---------- Leaderboard ---------- */
+
+.leaderboard {
+  display: grid;
+  /* At most 3 cards per row, fewer when they would be narrower than 320px */
+  --card-min: max(320px, (100% - 2 * var(--space)) / 3);
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min), 100%), 1fr));
+  gap: var(--space);
+}
+
+.leaderboard-card {
+  --py: 0.75em;
+  display: grid;
+  /* Stops the rows stretching when another card is taller */
+  align-content: start;
+  gap: var(--px);
+  padding: var(--px);
+  background-color: var(--color-card);
+}
+
+.leaderboard-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-icon);
+  color: var(--accent);
+  font: var(--headline-medium);
+
+  h2 {
+    font: inherit;
+  }
+
+  .lucide {
+    --icon-size: min(2vw + 1rem, 2.5rem);
+    fill: currentColor;
+  }
+}
+
+.leaderboard-error {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-icon);
+  padding: 1rem;
+  text-align: center;
+
+  h2 {
+    font: var(--title-large);
+  }
+
+  p {
+    color: var(--color-text-muted);
+    font: var(--body-large);
+    letter-spacing: 0.5px;
+  }
+
+  .lucide {
+    --icon-size: min(5vw + 1rem, 3rem);
+  }
+}
+
+/* ---------- Station row ---------- */
+
+.station {
+  --py: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--py) var(--px);
+  background-color: var(--color-row);
+  font: var(--title-large);
+  /* Every number is the same width so the names line up */
+  font-variant-numeric: tabular-nums;
+
+  /* The top 3 use light accent text, 1st has a rich background and 2nd and 3rd a faded one */
+  &:is([data-rank="1"], [data-rank="2"], [data-rank="3"]) {
+    color: oklch(from var(--accent) 1 c h);
+  }
+  &[data-rank="1"] {
+    background-color: oklch(from var(--accent) 0.41 calc(c * 0.7) h);
+  }
+  &[data-rank="2"] {
+    background-color: oklch(from var(--accent) l c h / 0.22);
+  }
+  &[data-rank="3"] {
+    background-color: oklch(from var(--accent) l c h / 0.12);
+  }
+
+  /* On hover the row gets a bit lighter and everything in it moves to the right */
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-row-hover);
+    }
+    &[data-rank="1"]:hover {
+      background-color: oklch(from var(--accent) 0.45 calc(c * 0.7) h);
+    }
+    &[data-rank="2"]:hover {
+      background-color: oklch(from var(--accent) l c h / 0.29);
+    }
+    &[data-rank="3"]:hover {
+      background-color: oklch(from var(--accent) l c h / 0.18);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &,
+      > div {
+        transition:
+          background-color 200ms ease,
+          translate 200ms ease;
+      }
+      &:hover > div {
+        translate: 0.375rem;
+      }
+    }
+  }
+
+  /* Left side has the rank and name, right side has the number and icon */
+  div {
+    display: flex;
+    align-items: center;
+    /* Closer together on phones so the row stays on one line */
+    gap: min(2.5vw, var(--px));
+  }
+
+  h2 {
+    font: inherit;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  p {
+    min-width: 2ch;
+    text-align: right;
+  }
+
+  /* The word "Days" */
+  span {
+    font: var(--body-large);
+    /* Keeps the row the same height as the others */
+    line-height: 1;
+  }
+
+  .rank,
+  .star-amount,
+  .streak-status {
+    gap: var(--space-icon);
+  }
+
+  .lucide {
+    fill: currentColor;
+  }
+
+  /* Shows if the station moved up or down */
+  .rank .lucide {
+    --icon-size: 1rem;
+    fill: none;
+  }
+  .lucide-chevron-up {
+    color: var(--color-up);
+  }
+  .lucide-chevron-down {
+    color: var(--color-down);
+  }
+  /* If another station in the card has an arrow, leave the same space so the ranks line up */
+  .leaderboard-card:has(.rank .lucide) & .rank:not(:has(.lucide)) {
+    padding-inline-start: calc(1rem + var(--space-icon));
+  }
+
+  .streak-status .lucide {
+    --icon-size: clamp(1rem, 2vw + 0.5rem, 1.25rem);
+    stroke-width: 2;
+  }
 }
