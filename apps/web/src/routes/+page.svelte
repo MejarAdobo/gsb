@@ -13,36 +13,9 @@
 <main class="page">
   <h1 class="visually-hidden">Leaderboard</h1>
   <div class="leaderboard">
-    <Leaderboard
-      title="Total Stars"
-      metric="totalStars"
-      stations={data.totalStars}
-    />
-    <Leaderboard
-      title="Current Hot Streak"
-      metric="currentHotStreak"
-      stations={data.currentHotStreak}
-    />
-    <Leaderboard
-      title="Current Cold Streak"
-      metric="currentColdStreak"
-      stations={data.currentColdStreak}
-    />
-    <Leaderboard
-      title="Stars This Year"
-      metric="annualStars"
-      stations={data.annualStars}
-    />
-    <Leaderboard
-      title="Longest Hot Streak"
-      metric="allTimeHotStreak"
-      stations={data.allTimeHotStreak}
-    />
-    <Leaderboard
-      title="Longest Cold Streak"
-      metric="allTimeColdStreak"
-      stations={data.allTimeColdStreak}
-    />
+    {#each data.leaderboards as leaderboard}
+      <Leaderboard {...leaderboard} />
+    {/each}
   </div>
 </main>
 

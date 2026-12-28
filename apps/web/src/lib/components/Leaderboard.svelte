@@ -4,15 +4,24 @@
   import Snowflake from "@lucide/svelte/icons/snowflake";
   import Star from "@lucide/svelte/icons/star";
   import StationCard from "./StationCard.svelte";
-  let { title, metric, stations } = $props();
 
-  const Icon = $derived(
-    metric.endsWith("Stars") ? Star : metric.endsWith("HotStreak") ? Flame : Snowflake,
-  );
+  import type { Kind, LeaderboardStation, Metric } from "#lib/leaderboards.ts";
+
+  type Props = {
+    title: string;
+    metric: Metric;
+    kind: Kind;
+    stations: LeaderboardStation[];
+  };
+
+  let { title, metric, kind, stations }: Props = $props();
+
+  const icons = { star: Star, hot: Flame, cold: Snowflake };
+  const Icon = $derived(icons[kind]);
 </script>
 
 <div class="leaderboard-card">
-  <div class="leaderboard-title" data-metric={metric}>
+  <div class="leaderboard-title" data-kind={kind}>
     <Icon />
     <h2>{title}</h2>
   </div>
@@ -24,7 +33,7 @@
     </div>
   {:else}
     {#each stations as station}
-      <StationCard {station} {metric} />
+      <StationCard {station} {metric} {kind} />
     {/each}
   {/if}
 </div>

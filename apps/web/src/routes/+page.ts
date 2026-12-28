@@ -1,26 +1,19 @@
 import { browser } from "$app/env";
 import { error } from "@sveltejs/kit";
+import { leaderboards } from "#lib/leaderboards.ts";
 
 import type { PageLoad } from "./$types";
 import type { RankedStation, RankingData } from "@gsb/db/schema/ranking";
 import type { Stat } from "@gsb/db/schema/stat";
 import type { Station } from "@gsb/db/schema/station";
-
-type StationWithStat = Station & { stat: Stat };
-type Metric =
-  | "totalStars"
-  | "currentHotStreak"
-  | "currentColdStreak"
-  | "annualStars"
-  | "allTimeHotStreak"
-  | "allTimeColdStreak";
+import type { LeaderboardStation, Metric, StationWithStat } from "#lib/leaderboards.ts";
 
 // This rank the stations based on the metric, have Claude Sonnet 5.5 rework my function
 const rankStations = (
   stations: StationWithStat[],
   metric: Metric,
   ranking: RankedStation[] | null | undefined,
-) => {
+): LeaderboardStation[] => {
   const statusById = new Map(ranking?.map((r) => [r.station, r.status]));
   const sorted = stations.toSorted((a, b) => b.stat[metric] - a.stat[metric]);
   let rank = 1;
@@ -32,13 +25,15 @@ const rankStations = (
   });
 };
 
-// The rank icons are only extra, so the page still loads without them if this fails
+// The rank icons are only extra, so the page still loads without them if this fails or is slow
 const getLatestRanking = async (
   fetch: typeof globalThis.fetch,
   url: string,
 ): Promise<RankingData | undefined> => {
   try {
-    const res = await fetch(`${url}/ranking/latest`);
+    const res = await fetch(`${url}/ranking/latest`, {
+      signal: AbortSignal.timeout(2000),
+    });
     return res.ok ? await res.json() : undefined;
   } catch {
     return undefined;
@@ -77,28 +72,12 @@ const getRanked = async (fetch: typeof globalThis.fetch) => {
   });
 
   return {
-    totalStars: rankStations(stations, "totalStars", ranking?.starRanking),
-    currentHotStreak: rankStations(
-      stations,
-      "currentHotStreak",
-      ranking?.hotStreakRanking,
-    ),
-    currentColdStreak: rankStations(
-      stations,
-      "currentColdStreak",
-      ranking?.coldStreakRanking,
-    ),
-    annualStars: rankStations(stations, "annualStars", ranking?.annualStarRanking),
-    allTimeHotStreak: rankStations(
-      stations,
-      "allTimeHotStreak",
-      ranking?.allTimeHotStreakRanking,
-    ),
-    allTimeColdStreak: rankStations(
-      stations,
-      "allTimeColdStreak",
-      ranking?.allTimeColdStreakRanking,
-    ),
+    leaderboards: leaderboards.map(({ title, metric, ranking: column, kind }) => ({
+      title,
+      metric,
+      kind,
+      stations: rankStations(stations, metric, ranking?.[column]),
+    })),
   };
 };
 

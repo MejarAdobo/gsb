@@ -14,6 +14,9 @@
   --space: 1.5rem;
   /* Space between an icon and its text */
   --space-icon: 0.5rem;
+  /* How long the phone menu takes to slide in */
+  --menu-duration: 350ms;
+  --back-to-top-size: 3rem;
 
   --headline-large: 600 2rem / 2.5rem "Geist";
   --headline-medium: 600 1.75rem / 2.25rem "Geist";
@@ -41,14 +44,14 @@
   --color-down: oklch(0.76 0.142 26.11);
 }
 
-/* Each leaderboard picks its accent colour by how its metric name ends, such as currentHotStreak */
-[data-metric$="Stars"] {
+/* Each kind of leaderboard only picks its accent colour here */
+[data-kind="star"] {
   --accent: var(--color-star);
 }
-[data-metric$="HotStreak"] {
+[data-kind="hot"] {
   --accent: var(--color-hot);
 }
-[data-metric$="ColdStreak"] {
+[data-kind="cold"] {
   --accent: var(--color-cold);
 }
 
@@ -227,8 +230,8 @@ select {
       align-items: stretch;
       /* Scrolls on short screens, but not sideways while the links slide in */
       overflow: hidden auto;
-      /* The top space keeps the links below the site name and menu button */
-      padding: 6.75rem var(--space) var(--space);
+      /* The top space keeps the links below the nav, which is 3.75rem tall */
+      padding: calc(3.75rem + 2 * var(--space)) var(--space) var(--space);
       background-color: var(--color-page);
       font: var(--headline-large);
 
@@ -249,8 +252,8 @@ select {
 
       @media (prefers-reduced-motion: no-preference) {
         transition:
-          translate 350ms ease,
-          visibility 350ms;
+          translate var(--menu-duration) ease,
+          visibility var(--menu-duration);
 
         /* The links come in one by one once the page is mostly in */
         &.open a {
@@ -284,7 +287,7 @@ select {
   .nav:has(.open) ~ :is(.page, .back-to-top) {
     visibility: hidden;
     /* Waits until the menu page has covered it */
-    transition: visibility 0s 350ms;
+    transition: visibility 0s var(--menu-duration);
   }
 }
 
@@ -332,6 +335,8 @@ select {
   position: fixed;
   right: var(--space);
   bottom: var(--space);
+  width: var(--back-to-top-size);
+  height: var(--back-to-top-size);
   padding: var(--py);
   border: none;
   background-color: var(--color-button);
@@ -366,7 +371,7 @@ select {
 
 /* Room for the back to top button so it does not cover the last card */
 .page {
-  padding-block-end: calc(3rem + var(--space));
+  padding-block-end: calc(var(--back-to-top-size) + var(--space));
 }
 
 .page-title {
@@ -438,12 +443,15 @@ select {
 
 .station {
   --py: 0.9rem;
+  --row: var(--color-row);
+  --row-hover: var(--color-row-hover);
+  --arrow-size: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
   padding: var(--py) var(--px);
-  background-color: var(--color-row);
+  background-color: var(--row);
   font: var(--title-large);
   /* Every number is the same width so the names line up */
   font-variant-numeric: tabular-nums;
@@ -453,28 +461,22 @@ select {
     color: oklch(from var(--accent) 1 c h);
   }
   &[data-rank="1"] {
-    background-color: oklch(from var(--accent) 0.41 calc(c * 0.7) h);
+    --row: oklch(from var(--accent) 0.41 calc(c * 0.7) h);
+    --row-hover: oklch(from var(--accent) 0.45 calc(c * 0.7) h);
   }
   &[data-rank="2"] {
-    background-color: oklch(from var(--accent) l c h / 0.22);
+    --row: oklch(from var(--accent) l c h / 0.22);
+    --row-hover: oklch(from var(--accent) l c h / 0.29);
   }
   &[data-rank="3"] {
-    background-color: oklch(from var(--accent) l c h / 0.12);
+    --row: oklch(from var(--accent) l c h / 0.12);
+    --row-hover: oklch(from var(--accent) l c h / 0.18);
   }
 
   /* On hover the row gets a bit lighter and everything in it moves to the right */
   @media (hover: hover) {
     &:hover {
-      background-color: var(--color-row-hover);
-    }
-    &[data-rank="1"]:hover {
-      background-color: oklch(from var(--accent) 0.45 calc(c * 0.7) h);
-    }
-    &[data-rank="2"]:hover {
-      background-color: oklch(from var(--accent) l c h / 0.29);
-    }
-    &[data-rank="3"]:hover {
-      background-color: oklch(from var(--accent) l c h / 0.18);
+      background-color: var(--row-hover);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -530,7 +532,7 @@ select {
 
   /* Shows if the station moved up or down */
   .rank .lucide {
-    --icon-size: 1rem;
+    --icon-size: var(--arrow-size);
     fill: none;
   }
   .lucide-chevron-up {
@@ -541,7 +543,7 @@ select {
   }
   /* If another station in the card has an arrow, leave the same space so the ranks line up */
   .leaderboard-card:has(.rank .lucide) & .rank:not(:has(.lucide)) {
-    padding-inline-start: calc(1rem + var(--space-icon));
+    padding-inline-start: calc(var(--arrow-size) + var(--space-icon));
   }
 
   .streak-status .lucide {

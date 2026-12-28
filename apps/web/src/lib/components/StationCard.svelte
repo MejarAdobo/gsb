@@ -1,13 +1,18 @@
 <script lang="ts">
-  let { station, metric } = $props();
   import Flame from "@lucide/svelte/icons/flame";
   import Snowflake from "@lucide/svelte/icons/snowflake";
   import Star from "@lucide/svelte/icons/star";
   import ChevronUp from "@lucide/svelte/icons/chevron-up";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
+
+  import type { Kind, LeaderboardStation, Metric } from "#lib/leaderboards.ts";
+
+  type Props = { station: LeaderboardStation; metric: Metric; kind: Kind };
+
+  let { station, metric, kind }: Props = $props();
 </script>
 
-<div class="station" data-rank={station.rank} data-metric={metric}>
+<div class="station" data-rank={station.rank} data-kind={kind}>
   <div>
     <div class="rank">
       {#if station.status === "up"}
@@ -19,19 +24,19 @@
     </div>
     <a href="/stations/station/{station.id}">{station.name}</a>
   </div>
-  {#if metric.endsWith("Stars")}
+  {#if kind === "star"}
     <div class="star-amount">
       <p>{station.stat[metric]}</p>
       <Star />
     </div>
-  {:else if metric.endsWith("HotStreak")}
+  {:else if kind === "hot"}
     <div class="streak-status">
       {#if station.starStatus}
         <Flame />
       {/if}
       <p>{station.stat[metric]} <span>Days</span></p>
     </div>
-  {:else if metric.endsWith("ColdStreak")}
+  {:else}
     <div class="streak-status">
       {#if !station.starStatus}
         <Snowflake />
