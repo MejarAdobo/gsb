@@ -81,10 +81,22 @@ const getRanked = async (fetch: typeof globalThis.fetch) => {
   };
 };
 
+// How long to reuse the data before getting it again
+const MAX_AGE = 5 * 60 * 1000;
+
 let cache: Awaited<ReturnType<typeof getRanked>> | undefined;
+let cachedAt = 0;
 
 export const load: PageLoad = async ({ fetch }) => {
   if (!browser) return getRanked(fetch);
-  cache ??= await getRanked(fetch);
+  if (cache && Date.now() - cachedAt < MAX_AGE) return cache;
+
+  try {
+    cache = await getRanked(fetch);
+    cachedAt = Date.now();
+  } catch (e) {
+    // Keep showing the old data if the refresh fails
+    if (!cache) throw e;
+  }
   return cache;
 };
