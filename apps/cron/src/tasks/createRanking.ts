@@ -4,16 +4,11 @@ import { getAllStats } from "@gsb/db-services/stat/queries";
 import { logger } from "../utils/logger";
 import { rankStations } from "../utils/rankStation";
 
-import type { RankedStation } from "@gsb/db/schema/ranking";
+import type { Metric } from "../utils/rankStation";
+import type { NewRanking, RankedStation } from "@gsb/db/schema/ranking";
 import type { Stat } from "@gsb/db/schema/stat";
 
-type Metric =
-  | "totalStars"
-  | "currentHotStreak"
-  | "currentColdStreak"
-  | "annualStars"
-  | "allTimeHotStreak"
-  | "allTimeColdStreak";
+type RankingColumn = Exclude<keyof NewRanking, "id">;
 
 // The ranking id is the date as DDMMYYYY
 const toId = (date: Date) =>
@@ -52,30 +47,17 @@ export const createDailyRanking = async () => {
       getLatestRanking(),
     ]);
 
-    const [
-      starRanking,
-      hotStreakRanking,
-      coldStreakRanking,
-      annualStarRanking,
-      allTimeHotStreakRanking,
-      allTimeColdStreakRanking,
-    ] = await Promise.all([
-      makeRanking(stats, "totalStars", previousRanking?.starRanking),
-      makeRanking(stats, "currentHotStreak", previousRanking?.hotStreakRanking),
-      makeRanking(stats, "currentColdStreak", previousRanking?.coldStreakRanking),
-      makeRanking(stats, "annualStars", previousRanking?.annualStarRanking),
-      makeRanking(stats, "allTimeHotStreak", previousRanking?.allTimeHotStreakRanking),
-      makeRanking(stats, "allTimeColdStreak", previousRanking?.allTimeColdStreakRanking),
-    ]);
+    const rank = (metric: Metric, column: RankingColumn) =>
+      makeRanking(stats, metric, previousRanking?.[column]);
 
     await createRanking({
       id,
-      starRanking,
-      hotStreakRanking,
-      coldStreakRanking,
-      annualStarRanking,
-      allTimeHotStreakRanking,
-      allTimeColdStreakRanking,
+      starRanking: await rank("totalStars", "starRanking"),
+      hotStreakRanking: await rank("currentHotStreak", "hotStreakRanking"),
+      coldStreakRanking: await rank("currentColdStreak", "coldStreakRanking"),
+      annualStarRanking: await rank("annualStars", "annualStarRanking"),
+      allTimeHotStreakRanking: await rank("allTimeHotStreak", "allTimeHotStreakRanking"),
+      allTimeColdStreakRanking: await rank("allTimeColdStreak", "allTimeColdStreakRanking"),
     });
     logger.info(`Created ranking ${id} for ${stats.length} stations`);
   } catch (error) {

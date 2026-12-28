@@ -16,7 +16,7 @@ bun run build                        # only web has a build step
 docker compose up --build            # all three apps as deployed
 ```
 
-There is no test suite. Run Drizzle Kit from `packages/db`; no migrations are committed. Push new columns to the database before deploying `api` or `cron`, or their queries will fail.
+There is no test suite. Run Drizzle Kit from `packages/db`; no migrations are committed. The author runs `drizzle-kit push` after every schema change, so assume it is done: do not run it or remind them about it.
 
 Each app and `packages/db` has its own `.env` (see `.env.example`). There is only one database, and it is the live one: running `cron` locally writes to it.
 
@@ -32,7 +32,7 @@ Weather Underground -> apps/cron -> Postgres -> apps/api -> apps/web
 - **`apps/api`**: read-only Hono + zod-openapi, with docs at `/`. Keep the `: RouteConfig` annotation where it is used; removing it fails with TS2883. It also hides type mismatches, so check `params` by hand: `z.coerce.number().int()` for row ids, `z.string()` for station ids.
 - **`apps/web`**: SvelteKit with Svelte 5 runes and `#lib` instead of `$lib`. The production API URL is hardcoded in `routes/+page.ts`. Import only types from `@gsb/db`. The HTML comments at the bottom of pages are the author's to-do lists; keep them.
   - All styles are in `routes/layout.css`, using its variables for colours, spacing and fonts.
-  - A leaderboard's `metric` is a `stats` column name. Its icon and colour come from how the name ends (`Stars`, `HotStreak`, `ColdStreak`). `routes/+page.ts` pairs each metric with its `ranking` column for the up and down arrows.
+  - `lib/leaderboards.ts` lists every leaderboard: its title, `stats` column, `ranking` column (for the up and down arrows) and kind (for its icon and colour).
   - Phones are `width < 40rem`, repeated in each media query. The phone menu is a fixed element inside `.nav`, so do not put `transform`, `filter` or `backdrop-filter` on `.nav`.
 
 ### Data model
