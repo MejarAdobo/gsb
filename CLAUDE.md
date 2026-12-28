@@ -16,7 +16,7 @@ bun run build                        # only web has a build step
 docker compose up --build            # all three apps as deployed
 ```
 
-There is no test suite. Run Drizzle Kit from `packages/db`; no migrations are committed.
+There is no test suite. Run Drizzle Kit from `packages/db`; no migrations are committed. Push new columns to the database before deploying `api` or `cron`, or their queries will fail.
 
 Each app and `packages/db` has its own `.env` (see `.env.example`). There is only one database, and it is the live one: running `cron` locally writes to it.
 
@@ -31,12 +31,16 @@ Weather Underground -> apps/cron -> Postgres -> apps/api -> apps/web
 - **`apps/cron`**: the only writer. `src/index.ts` holds the schedule.
 - **`apps/api`**: read-only Hono + zod-openapi, with docs at `/`. Keep the `: RouteConfig` annotation where it is used; removing it fails with TS2883. It also hides type mismatches, so check `params` by hand: `z.coerce.number().int()` for row ids, `z.string()` for station ids.
 - **`apps/web`**: SvelteKit with Svelte 5 runes and `#lib` instead of `$lib`. The production API URL is hardcoded in `routes/+page.ts`. Import only types from `@gsb/db`. The HTML comments at the bottom of pages are the author's to-do lists; keep them.
+  - All styles are in `routes/layout.css`, using its variables for colours, spacing and fonts.
+  - A leaderboard's `metric` is a `stats` column name. Its icon and colour come from how the name ends (`Stars`, `HotStreak`, `ColdStreak`). `routes/+page.ts` pairs each metric with its `ranking` column for the up and down arrows.
+  - Phones are `width < 40rem`, repeated in each media query. The phone menu is a fixed element inside `.nav`, so do not put `transform`, `filter` or `backdrop-filter` on `.nav`.
 
 ### Data model
 
 - `stats` and `weather_data` have one row per station and share its ID. Cron only updates rows that already exist; `createStation` inserts all three.
 - `stats` streaks: `current*` is ongoing, `annualMax*` is the longest this year (counting only days since Jan 1), `allTime*` is the longest ever. The `annual*` columns reset on Jan 1.
 - `daily_data.starStatus` is the change from the previous row: `gain`, `maintain`, `loss` or `none`.
+- `ranking` has one column per leaderboard. `hotStreakRanking` and `coldStreakRanking` use the `current*` streaks; the all-time ones are `allTime*Ranking`.
 - `ranking.id` is the date as a `DDMMYYYY` integer, so sort by `createdAt` instead. `status` compares a station's rank with the latest saved ranking.
 - `awards.awardType` values are category names, not `stats` columns. Awards use the `annual*` values.
 - Ties share a rank (1, 1, 3). The logic is duplicated in cron's `rankStation.ts` and web's `routes/+page.ts`.
