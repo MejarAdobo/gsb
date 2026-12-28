@@ -25,6 +25,7 @@
   --color-page: var(--black);
   --color-card: oklch(from var(--black) calc(l + 0.03) c h);
   --color-row: oklch(from var(--black) calc(l + 0.06) c h);
+  --color-row-hover: oklch(from var(--black) calc(l + 0.1) c h);
   --color-button: oklch(from var(--black) calc(l + 0.14) c h);
   --color-button-hover: oklch(from var(--black) calc(l + 0.2) c h);
 
@@ -146,6 +147,16 @@ select {
   --px: calc(var(--py) + (1lh - 1cap) / 2);
   border-radius: var(--px);
   corner-shape: squircle;
+}
+
+/* Hides text on the page but keeps it for screen readers and search engines */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Nav bar ---------- */
@@ -449,6 +460,34 @@ select {
   }
   &[data-rank="3"] {
     background-color: oklch(from var(--accent) l c h / 0.12);
+  }
+
+  /* On hover the row gets a bit lighter and everything in it moves to the right */
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-row-hover);
+    }
+    &[data-rank="1"]:hover {
+      background-color: oklch(from var(--accent) 0.45 calc(c * 0.7) h);
+    }
+    &[data-rank="2"]:hover {
+      background-color: oklch(from var(--accent) l c h / 0.29);
+    }
+    &[data-rank="3"]:hover {
+      background-color: oklch(from var(--accent) l c h / 0.18);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &,
+      > div {
+        transition:
+          background-color 200ms ease,
+          translate 200ms ease;
+      }
+      &:hover > div {
+        translate: 0.375rem;
+      }
+    }
   }
 
   /* Left side has the rank and name, right side has the number and icon */

@@ -11,7 +11,7 @@
 </svelte:head>
 
 <main class="page">
-  <h1 class="page-title">Leaderboard</h1>
+  <h1 class="visually-hidden">Leaderboard</h1>
   <div class="leaderboard">
     <Leaderboard
       title="Total Stars"
